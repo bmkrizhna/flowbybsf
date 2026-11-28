@@ -4376,7 +4376,7 @@ function hdSearch(tab,v){ hdQ[tab]=v; applyHdFilter(); }
 function applyHdFilter(){
 if(currentTab!=='shotPlanning'&&currentTab!=='shootTracking') return;
 const q=((hdQ[currentTab]||'')+'').trim().toLowerCase();
-document.querySelectorAll('#pdContent [id^="item-"]').forEach(el=>{ el.style.display=(!q||el.textContent.toLowerCase().includes(q))?'':'none'; });
+document.querySelectorAll('#pdContent [id^="item-"],#pdContent [id^="flip-item-"]').forEach(el=>{ el.style.display=(!q||el.textContent.toLowerCase().includes(q))?'':'none'; });
 }
 function renderShootTrackingTab(p){
 const days=p.days||[];
