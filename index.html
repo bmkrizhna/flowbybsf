@@ -410,18 +410,19 @@ main:has(#projectDetail.active){padding-top:0}
 .pd-stage-title,.pd-proj{font-size:15px;font-weight:500}
 .pd-head-add{gap:0;justify-content:flex-start;align-self:stretch}
 .hd-seg{position:relative;display:flex;align-items:center;height:48px;padding:0 20px;margin:0;font-size:14px;font-weight:500;line-height:1;color:#1a1a1a;white-space:nowrap;background:none;border:none;border-radius:0;font-family:inherit;flex-shrink:0}
-.hd-seg::before,.pd-head-new:not(:empty)::before,.pd-stage-actions .pd-primary::before{content:'';position:absolute;left:0;top:50%;height:24px;width:1px;background:#d6d6d6;transform:translateY(-50%)}
+.hd-seg::before,.pd-stage-actions .pd-primary::before{content:'';position:absolute;left:0;top:50%;height:24px;width:1px;background:#d6d6d6;transform:translateY(-50%)}
 .hd-search{flex:1 1 120px;min-width:80px;padding:0;flex-shrink:1}
 .hd-search input{width:100%;height:100%;border:none;background:transparent;text-align:center;font-size:14px;font-weight:500;color:#1a1a1a;outline:none;padding:0 12px}
 .hd-search input::placeholder{color:#1a1a1a;opacity:1}
 select.hd-sel{height:48px;padding:0 34px 0 20px;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none' stroke='%231a1a1a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:11px;color:#1a1a1a;font-size:14px;font-weight:500;text-overflow:ellipsis;cursor:pointer;outline:none}
-select.hd-sel[aria-label="Category"]{width:158px}
-select.hd-sel[aria-label="Subcategory"]{width:176px}
+select.hd-sel[aria-label="Category"]{width:200px}
 .hd-toggle{gap:2px;padding:0 14px}
 .hd-toggle button{border:none;background:none;border-radius:999px;padding:6px 12px;font:inherit;color:#1a1a1a;cursor:pointer}
 .hd-toggle button.on{background:#fff}
 .hd-icon,.hd-btn{cursor:pointer}
-.hd-icon{padding:0 16px}.hd-icon svg{width:18px;height:18px}
+.hd-multi{gap:22px}
+.hd-icon{padding:0 16px}
+.hd-icon.on{background:#1a1a1a;color:#fff}.hd-icon svg{width:18px;height:18px}
 .hd-btn:hover,.hd-icon:hover{background:rgba(0,0,0,.04)}
 .hd-btn.strong{font-weight:700}
 .proj-head-actions{gap:0;align-self:stretch}
@@ -4347,13 +4348,20 @@ saveProjectChange(p);
 logActivity(checked?'Resources assigned':'Resources removed',p.title);
 rerenderKeepScroll();
 }
+function rpComboValue(){ if(!rpCat) return ''; const t=RES_TYPES.find(x=>RES_LABEL[x]===rpCat); return rpSub?('s:'+t+'|'+rpSub):('c:'+t); }
+function setRpCombo(v){
+if(!v){ rpCat=''; rpSub=''; }
+else if(v.startsWith('c:')){ rpCat=RES_LABEL[v.slice(2)]; rpSub=''; }
+else { const [t,n]=v.slice(2).split('|'); rpCat=RES_LABEL[t]; rpSub=n; }
+renderProjectDetail();
+}
 function rpToolbarHtml(p){
-const subs=rpCat?(STATE.categories[rpCat.toLowerCase()]||[]):[...new Set(RES_TYPES.flatMap(t=>STATE.categories[t]||[]))];
-return `<button type="button" class="hd-seg hd-icon" title="Sort by name" aria-label="Sort by name" data-no-lock="1" onclick="toggleSort('rm','name')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></button>
+const cur=rpComboValue();
+const opt=(v,l)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`;
+const groups=RES_TYPES.map(t=>`<optgroup label="${RES_LABEL[t]}">${opt('c:'+t,'All '+RES_LABEL[t])}${(STATE.categories[t]||[]).map(n=>opt('s:'+t+'|'+n,n)).join('')}</optgroup>`).join('');
+return `<button type="button" class="hd-seg hd-icon ${rpAllocatedFilter?'on':''}" title="${rpAllocatedFilter?'Showing selected only — click to show all':'Showing all — click to show selected only'}" aria-pressed="${rpAllocatedFilter?'true':'false'}" data-no-lock="1" onclick="setRpAllocatedFilter(!rpAllocatedFilter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></button>
 <label class="hd-seg hd-search"><input type="text" placeholder="Search" value="${esc(rpSearch)}" data-no-lock="1" oninput="setRpSearch(this.value)"></label>
-<select class="hd-seg hd-sel" data-no-lock="1" aria-label="Category" onchange="setRpCat(this.value)"><option value="">All categories</option>${RES_TYPES.map(t=>`<option value="${RES_LABEL[t]}" ${rpCat===RES_LABEL[t]?'selected':''}>${RES_LABEL[t]}</option>`).join('')}</select>
-<select class="hd-seg hd-sel" data-no-lock="1" aria-label="Subcategory" onchange="setRpSub(this.value)"><option value="">All subcategories</option>${subs.map(n=>`<option value="${esc(n)}" ${rpSub===n?'selected':''}>${esc(n)}</option>`).join('')}</select>
-<div class="hd-seg hd-toggle" data-no-lock="1"><button type="button" class="${!rpAllocatedFilter?'on':''}" data-no-lock="1" onclick="setRpAllocatedFilter(false)">All</button><button type="button" class="${rpAllocatedFilter?'on':''}" data-no-lock="1" onclick="setRpAllocatedFilter(true)">Selected</button></div>
+<select class="hd-seg hd-sel" data-no-lock="1" aria-label="Category" onchange="setRpCombo(this.value)"><option value="">All categories</option>${groups}</select>
 ${isAdmin()?`<div class="hd-seg" id="rpTotal">Budget : ₹${fmt(resourceTotals(p).total)}</div>`:''}`;
 }
 function renderBudgetingTab(p){
@@ -4377,7 +4385,7 @@ return hdSearchHtml('shootTracking')+(has?`<div class="hd-seg"><b>${done}</b>&nb
 }
 function planHeadHtml(p){
 const days=p.days||[]; let scenes=0; days.forEach(d=>scenes+=(d.scenes||[]).length);
-return hdSearchHtml('shotPlanning')+`<div class="hd-seg">Days : ${days.length}</div><div class="hd-seg">Scenes : ${scenes}</div><div class="hd-seg">Shots : ${projShots(p).total}</div>`+(isAdmin()?`<button type="button" class="hd-seg hd-btn" data-no-lock="1" onclick="openAddItemModal()">+ Add</button>`:'');
+return hdSearchHtml('shotPlanning')+`<div class="hd-seg hd-multi"><span>Days : ${days.length}</span><span>Scenes : ${scenes}</span><span>Shots : ${projShots(p).total}</span></div>`+(isAdmin()?`<button type="button" class="hd-seg hd-btn" data-no-lock="1" onclick="openAddItemModal()">+ Add</button>`:'');
 }
 let hdQ={shotPlanning:'',shootTracking:''};
 function hdSearch(tab,v){ hdQ[tab]=v; applyHdFilter(); }
