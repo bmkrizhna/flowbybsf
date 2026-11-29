@@ -76,6 +76,9 @@ select:disabled{cursor:default}
 .sidebar-link.disabled{opacity:1}
 .sidebar-avatar{width:28px;height:28px;border-radius:50%;background:var(--accent-bg);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
 .sidebar-user{display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:13px;font-weight:700;color:#1a1a1a}
+.topbar-user{padding:2px 4px 2px 2px;gap:8px;margin-left:6px;border-radius:999px;cursor:pointer;line-height:1.2;text-align:left}
+.topbar-user:hover{background:#eee}
+.topbar-user .sidebar-user-name{font-size:13px}
 .sidebar-user-name{display:flex;flex-direction:column;gap:2px;white-space:nowrap;overflow:hidden;opacity:1;transition:opacity .2s ease,width .2s ease}
 .sidebar-user-org{font-size:10px;font-weight:500;color:#888;line-height:1.1}
 .sidebar-bottom{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:auto;padding-top:14px}
@@ -169,7 +172,9 @@ main:has(#projectDetail.active){padding-top:0}
 .adm-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:600;line-height:1.2}
 .adm-crumb .c-mute{color:#8a8a8a}
 .adm-crumb i{font-style:normal;color:#b5b5b5;font-weight:400}
-.adm-sel{border:none;background-color:#f0f0f0;border-radius:999px;padding:7px 30px 7px 14px;font:inherit;font-size:13px;font-weight:600;color:#1a1a1a;cursor:pointer;max-width:100%;text-overflow:ellipsis}
+.adm-sel{border:none;background-color:transparent;border-radius:0;padding:0 18px 0 0;background-position:right 2px center;font:inherit;font-size:15px;font-weight:600;color:#1a1a1a;cursor:pointer;max-width:100%;text-overflow:ellipsis;outline:none}
+.adm-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.adm-actions .od-tabs{margin:0}
 .adm-sel:disabled{opacity:.6;cursor:default}
 .mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .od-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px 20px;margin-bottom:14px}
@@ -183,8 +188,15 @@ main:has(#projectDetail.active){padding-top:0}
 .org-av.has-img{background:#fff;border:1px solid #eee}.org-av img{width:100%;height:100%;object-fit:cover}
 .od-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .od-id{display:flex;align-items:center;gap:12px;min-width:0}
+.od-idtxt{min-width:0}
+.od-loc{font-size:12px;color:#8a8a8a;line-height:1.3;margin-top:1px}
+.od-loc.add{border:none;background:none;padding:0;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.od-none{color:#aaa}
+.od-filter{width:auto;flex:0 0 190px}
+.srt{cursor:pointer;user-select:none}.srt:hover{color:#1a1a1a}.srt.on{color:#1a1a1a}
+.srt-ar{display:inline-block;margin-left:5px;font-size:11px;color:#bbb}.srt.on .srt-ar{color:#1a1a1a}
 .od-name{font-size:15px;font-weight:600;white-space:nowrap}
-.od-tabs{display:flex;gap:4px;background:#f0f0f0;border-radius:999px;padding:3px;margin-left:8px;max-width:100%}
+.od-tabs{display:flex;gap:4px;background:#f0f0f0;border-radius:999px;padding:3px;max-width:100%}
 .od-tab{border:none;background:none;color:#6b6b6b;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .od-tab.on{background:#1a1a1a;color:#fff}
 .od-stats{display:flex;gap:24px;margin-left:auto;text-align:center}
@@ -199,7 +211,7 @@ main:has(#projectDetail.active){padding-top:0}
 .od-btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border:none;border-radius:999px;background:#f0f0f0;color:#1a1a1a;font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap}
 .od-btn-ghost:hover{background:#e2e2e2}
 .od-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.od-search{display:flex;align-items:center;gap:8px;background:#f0f0f0;border-radius:999px;padding:8px 14px;min-width:0;flex:0 1 320px;cursor:text}
+.od-search{display:flex;align-items:center;gap:8px;background:#f0f0f0;border-radius:999px;padding:8px 14px;min-width:0;flex:1 1 auto;cursor:text}
 .od-search svg{width:15px;height:15px;flex-shrink:0;color:#1a1a1a}
 .od-search input{border:none;background:none;outline:none;font:inherit;font-size:14px;width:100%;min-width:0}
 .od-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -211,7 +223,7 @@ main:has(#projectDetail.active){padding-top:0}
 .od-res tbody tr{cursor:pointer}.od-res tbody tr:hover td{background:#fafafa}
 .od-tbl tr.empty td{color:#999;font-size:13px;text-align:center;padding:18px;cursor:default}
 .ou-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.ou-top .od-search{margin-left:auto}
+
 .ou-who{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .ou-av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
 .ou-you{font-style:normal;font-size:11px;color:#8a8a8a;margin-left:4px}
@@ -259,6 +271,7 @@ tr.inactive td{color:#999}
 .od-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
 .od-f{display:flex;flex-direction:column;gap:5px;min-width:0}.od-f.full,.od-form .full{grid-column:1/-1}
 .od-f>span{font-size:12px;color:#6b6b6b}
+.od-f select.f-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px;padding-right:32px}
 .od-ro{background:#f7f7f7;border-radius:12px;padding:10px 14px;font-size:14px}
 .od-acc{display:flex;flex-wrap:wrap;gap:8px}
 .od-check{display:inline-flex;align-items:center;gap:8px;background:#f0f0f0;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
@@ -271,18 +284,17 @@ tr.inactive td{color:#999}
 .ol-sw button.on{border-color:#111}
 .ol-btns{display:flex;gap:10px;margin:14px 0 4px}.ol-up{cursor:pointer;display:inline-flex;align-items:center}
 @media (max-width:1180px){
-.od-tabs{margin-left:0;order:3}.od-stats{margin-left:auto}
+.od-stats{margin-left:auto}
 .od-addrow{grid-template-columns:1fr 1fr 1fr}
 }
 @media (max-width:768px){
 .od-card{padding:14px}
 .od-head{gap:12px}
-.od-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;margin:0}
+.adm-actions{width:100%;justify-content:stretch}.adm-actions .od-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%}.adm-actions .od-btn-dark{width:100%}
+.od-tools{flex-wrap:wrap}.od-tools .od-search{flex:1 1 100%}.od-filter{flex:1 1 calc(50% - 5px)}
 .od-stats{width:100%;justify-content:space-around;margin:0;gap:12px}
 .od-addrow{grid-template-columns:1fr 1fr}
 .od-addrow #odResName,.od-addrow .od-btn-dark{grid-column:1/-1}
-.ou-top{flex-wrap:wrap}.ou-top .od-search{order:3;flex:1 1 100%;margin-left:0}.ou-top .od-btn-dark{margin-left:auto}
-.od-tools{flex-wrap:wrap}.od-tools .od-search{flex:1 1 100%}
 .os-row{grid-template-columns:1fr auto 16px}
 .ac-card{padding:14px 16px 4px}.ac-row{grid-template-columns:1fr;gap:4px}.ac-l{font-size:12px;color:#777}
 .ac-logout{display:inline-flex}
@@ -1111,6 +1123,8 @@ main{padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
 .topbar-logo img{height:18px}
 .topbar-left{font-size:12px}
 .topbar-right{font-size:11px;gap:3px}
+.topbar-right{grid-template-columns:auto auto auto}
+.topbar-user{grid-column:3;grid-row:1 / span 2;margin-left:4px;padding:0}.topbar-user .sidebar-user-name{display:none}
 .topbar-divider{margin:0 2px}
 main{padding-left:14px;padding-right:14px}
 }
@@ -1297,6 +1311,7 @@ body.fb-on,body.fb-on *{cursor:crosshair!important}
 <div class="topbar-divider"></div>
 <span class="sync-status" id="syncStatus" style="display:none" role="status" aria-live="polite"></span>
 <span class="topbar-clock" id="topbarClock">—</span>
+<div class="sidebar-user topbar-user" id="sidebarUserBtn" onclick="toggleUserMenu(event)" title="Account"><span class="sidebar-avatar" id="sidebarUserAvatar">B</span><span class="sidebar-user-name"><span id="sidebarUserName">Bala</span><small class="sidebar-user-org">Big Short Films</small></span></div>
 </div>
 </div>
 <div class="header-hint" id="headerHint"></div>
@@ -1304,9 +1319,6 @@ body.fb-on,body.fb-on *{cursor:crosshair!important}
 <aside class="sidebar">
 <button type="button" class="sidebar-toggle" id="sidebarToggle" title="Hide sidebar" aria-label="Hide sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="sidebar-nav" id="sidebarNav"></nav>
-<div class="sidebar-bottom">
-<div class="sidebar-user" id="sidebarUserBtn" onclick="toggleUserMenu(event)" style="cursor:pointer;" title="Account"><span class="sidebar-avatar" id="sidebarUserAvatar">B</span><span class="sidebar-user-name"><span id="sidebarUserName">Bala</span><small class="sidebar-user-org">Big Short Films</small></span></div>
-</div>
 </aside>
 <div class="main-col">
 
@@ -5767,7 +5779,7 @@ const ICON_PLUS_SM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const ICON_ORGS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18M8 8h3M8 12h3M8 16h3"/></svg>';
 const ICON_USERS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 15.3c1.9.7 3.1 2.2 3.5 4.7"/></svg>';
 
-let setSec='account', orgTab='resources', ORG_USERS=null, ORG_LIST=null, usrQ='', usrPage=1, orgQ='', resQ='', acctEditing=false, odNewType='', odBusy=false;
+let setSec='account', orgTab='resources', ORG_USERS=null, ORG_LIST=null, usrQ='', usrPage=1, orgQ='', resQ='', resCat='', resSubF='', resSort={k:'',d:1}, usrSort={k:'',d:1}, acctEditing=false, odNewType='', odBusy=false;
 function gi(id){ return document.getElementById(id); }
 async function rpcCall(name,args){
 const {data,error}=await supabase.rpc(name,Object.assign({p_token:getToken()},args||{}));
@@ -5795,7 +5807,7 @@ h+=it("goToSettings('account')",ICON_GEAR,'Settings');
 h+=it("closeUserMenu();confirmAction('Sign out?','You can sign back in with your username and PIN.',signOut,{confirmLabel:'Sign out'})",ICON_SIGNOUT,'Log out','out');
 m.innerHTML=h;
 const r=gi('sidebarUserBtn').getBoundingClientRect();
-m.style.left=Math.max(8,r.left)+'px'; m.style.bottom=(window.innerHeight-r.top+6)+'px';
+m.style.left='auto'; m.style.bottom='auto'; m.style.top=(r.bottom+8)+'px'; m.style.right=Math.max(8,window.innerWidth-r.right)+'px';
 m.classList.add('show');
 }
 document.addEventListener('click',function(e){
@@ -5841,10 +5853,9 @@ if(orgTab==='resources') renderResRows();
 function orgCounts(){ const o=curOrg(); return {resources:RES_TYPES.reduce((n,t)=>n+((STATE[t]||[]).length),0),users:ORG_USERS?ORG_USERS.length:(o.users||0),projects:(STATE.projects||[]).length}; }
 function orgDetailsHtml(){
 const o=curOrg(), c=orgCounts();
-const tabs=[['resources','Manage Resources'],['users','Users &amp; Access'],['settings','Organization Settings']];
+const loc=o.city||'';
 return `<div class="od-card od-head">
-<div class="od-id">${orgAvatar(o,'lg')}<div class="od-name">${esc(o.name)}</div></div>
-<div class="od-tabs">${tabs.map(t=>`<button type="button" class="od-tab ${orgTab===t[0]?'on':''}" onclick="setOrgTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
+<div class="od-id">${orgAvatar(o,'lg')}<div class="od-idtxt"><div class="od-name">${esc(o.name)}</div>${loc?`<div class="od-loc">${esc(loc)}</div>`:`<button type="button" class="od-loc add" onclick="setOrgTab('settings')">Add location</button>`}</div></div>
 <div class="od-stats"><div><b>${c.resources}</b><span>Resources</span></div><div><b>${c.users}</b><span>Users</span></div><div><b>${c.projects}</b><span>Projects</span></div></div>
 </div>
 ${orgTab==='users'?usersTabHtml():orgTab==='settings'?orgSettingsHtml():resourcesTabHtml()}`;
@@ -5855,48 +5866,65 @@ function subcatOptions(type){
 if(!type) return '<option value="">Subcategory</option>';
 return '<option value="">Subcategory</option>'+(STATE.categories[type]||[]).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__new">+ New subcategory…</option>';
 }
+function resSubOptions(){
+const types=resCat?[resCat]:RES_TYPES, set=[];
+types.forEach(t=>(STATE.categories[t]||[]).forEach(n=>{ if(!set.includes(n)) set.push(n); }));
+return '<option value="">All subcategories</option>'+set.sort().map(n=>`<option value="${esc(n)}" ${n===resSubF?'selected':''}>${esc(n)}</option>`).join('');
+}
+function resHeadHtml(){
+const cols=[['name','Title'],['cat','Category'],['sub','Subcategory'],['basis','Rate Basis'],['rate','Rate','r']];
+return '<tr>'+cols.map(c=>`<th class="srt ${c[2]||''} ${resSort.k===c[0]?'on':''}" onclick="resSortBy('${c[0]}')">${c[1]}<span class="srt-ar">${resSort.k===c[0]?(resSort.d>0?'↑':'↓'):'↕'}</span></th>`).join('')+'</tr>';
+}
+function resSortBy(k){ if(resSort.k===k) resSort.d=-resSort.d; else resSort={k,d:1}; renderResRows(); }
 function resourcesTabHtml(){
-return `<div class="od-card od-addrow">
-<input class="od-in" id="odResName" placeholder="Enter title" autocomplete="off">
-<select class="od-in od-sel" id="odResType" onchange="odNewType=this.value;gi('odResSub').innerHTML=subcatOptions(this.value)"><option value="">Category</option>${RES_TYPES.map(t=>`<option value="${t}" ${t===odNewType?'selected':''}>${RES_LABEL[t]}</option>`).join('')}</select>
-<select class="od-in od-sel" id="odResSub" onchange="if(this.value==='__new') odNewSubcat()">${subcatOptions(odNewType)}</select>
-<select class="od-in od-sel" id="odResBasis"><option value="">Rate Basis</option>${RATE_BASIS.map(r=>`<option>${r}</option>`).join('')}</select>
-<input class="od-in" id="odResRate" type="number" min="0" inputmode="numeric" placeholder="Enter rate">
-<button type="button" class="od-btn-dark" onclick="odAddResource()">Add Resource</button>
-<div class="od-msg" id="odResMsg"></div>
-</div>
-<div class="od-card od-tcard">
-<div class="od-tools"><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search resources" value="${esc(resQ)}" oninput="resQ=this.value;renderResRows()"></label><button type="button" class="od-btn-ghost" onclick="openCategoriesModal()">Categories</button></div>
-<div class="od-tbl-wrap"><table class="od-tbl od-res"><thead><tr><th>Title</th><th>Category</th><th>Subcategory</th><th>Rate Basis</th><th class="r">Rate</th></tr></thead><tbody id="odResRows"></tbody></table></div>
+return `<div class="od-card od-tcard">
+<div class="od-tools"><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search resources" value="${esc(resQ)}" oninput="resQ=this.value;renderResRows()"></label>
+<select class="od-in od-sel od-filter" id="odFCat" onchange="resCat=this.value;resSubF='';gi('odFSub').innerHTML=resSubOptions();renderResRows()"><option value="">All categories</option>${RES_TYPES.map(t=>`<option value="${t}" ${t===resCat?'selected':''}>${RES_LABEL[t]}</option>`).join('')}</select>
+<select class="od-in od-sel od-filter" id="odFSub" onchange="resSubF=this.value;renderResRows()">${resSubOptions()}</select>
+<button type="button" class="od-btn-ghost" onclick="openCategoriesModal()">Categories</button>
+<button type="button" class="od-btn-dark" onclick="openAddResourceModal()">${ICON_PLUS_SM}Add Resource</button></div>
+<div class="od-tbl-wrap"><table class="od-tbl od-res"><thead id="odResHead"></thead><tbody id="odResRows"></tbody></table></div>
 </div>`;
 }
 function renderResRows(){
 const el=gi('odResRows'); if(!el) return;
-const q=resQ.trim().toLowerCase(); const rows=[];
-RES_TYPES.forEach(t=>(STATE[t]||[]).forEach(r=>{ if(!q||[r.name,r.sub,RES_LABEL[t]].join(' ').toLowerCase().includes(q)) rows.push([t,r]); }));
+const hd=gi('odResHead'); if(hd) hd.innerHTML=resHeadHtml();
+const q=resQ.trim().toLowerCase(); let rows=[];
+RES_TYPES.forEach(t=>{ if(resCat&&t!==resCat) return; (STATE[t]||[]).forEach(r=>{
+if(resSubF&&(r.sub||'')!==resSubF) return;
+if(q&&![r.name,r.sub,RES_LABEL[t]].join(' ').toLowerCase().includes(q)) return;
+rows.push([t,r]); }); });
+if(resSort.k){ const g=([t,r])=>({name:r.name,cat:RES_LABEL[t],sub:r.sub||'',basis:r.basis||'Per Day',rate:Number(r.rate)||0})[resSort.k];
+rows.sort((a,b)=>{ const x=g(a), y=g(b); return (typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true,sensitivity:'base'}))*resSort.d; }); }
+const filtered=q||resCat||resSubF;
 el.innerHTML=rows.length?rows.map(([t,r])=>`<tr onclick="openResourceModal('${t}','${r.id}')"><td class="b">${esc(r.name)}</td><td>${RES_LABEL[t]}</td><td>${esc(r.sub||'—')}</td><td>${esc(r.basis||'Per Day')}</td><td class="r b">${rupee(r.rate)}</td></tr>`).join('')
-:`<tr class="empty"><td colspan="5">${q?'No resources match your search.':'No resources yet. Add the first one above.'}</td></tr>`;
+:`<tr class="empty"><td colspan="5">${filtered?'No resources match.':'No resources yet. Tap Add Resource to add the first one.'}</td></tr>`;
 }
-function odNewSubcat(){
-const type=gi('odResType').value;
-odPrompt('New subcategory','Subcategory name','',function(v){
-if(!STATE.categories[type].includes(v)){ STATE.categories[type].push(v); saveState(); }
-gi('odResSub').innerHTML=subcatOptions(type); gi('odResSub').value=v; return true;
-},function(){ gi('odResSub').value=''; });
+function openAddResourceModal(){
+const box=odModalOpen(`<div class="modal-title">Add resource</div>
+<div class="od-form">
+<label class="od-f full"><span>Title</span><input class="f-input" id="odResName" placeholder="Enter title" autocomplete="off" maxlength="80"></label>
+<label class="od-f"><span>Category</span><select class="f-input" id="odResType" onchange="gi('odResSubList').innerHTML=subcatList(this.value)"><option value="">Select</option>${RES_TYPES.map(t=>`<option value="${t}" ${t===(resCat||odNewType)?'selected':''}>${RES_LABEL[t]}</option>`).join('')}</select></label>
+<label class="od-f"><span>Subcategory</span><input class="f-input" id="odResSub" list="odResSubList" placeholder="Pick or type new" autocomplete="off" maxlength="60"><datalist id="odResSubList">${subcatList(resCat||odNewType)}</datalist></label>
+<label class="od-f"><span>Rate basis</span><select class="f-input" id="odResBasis">${RATE_BASIS.map(r=>`<option>${r}</option>`).join('')}</select></label>
+<label class="od-f"><span>Rate (₹)</span><input class="f-input" id="odResRate" type="number" min="0" inputmode="numeric" placeholder="Enter rate"></label>
+</div><div class="od-msg err" id="odResMsg"></div>
+<div class="modal-footer-row"><button class="btn-primary" onclick="odAddResource()">Add Resource</button><button class="btn-ghost" onclick="closeModal('odModal')">Cancel</button></div>`);
+setTimeout(()=>gi('odResName')&&gi('odResName').focus(),40);
 }
+function subcatList(type){ return type?(STATE.categories[type]||[]).map(n=>`<option value="${esc(n)}">`).join(''):''; }
 function odAddResource(){
-const name=gi('odResName').value.trim(), type=gi('odResType').value, sub=gi('odResSub').value, basis=gi('odResBasis').value||'Per Day', rateRaw=gi('odResRate').value;
-const msg=gi('odResMsg'); msg.className='od-msg err';
+const name=gi('odResName').value.trim(), type=gi('odResType').value, sub=gi('odResSub').value.trim(), basis=gi('odResBasis').value||'Per Day', rateRaw=gi('odResRate').value;
+const msg=gi('odResMsg');
 if(!name){ msg.textContent='Enter a title.'; gi('odResName').focus(); return; }
 if(!type){ msg.textContent='Choose a category.'; gi('odResType').focus(); return; }
 if(rateRaw===''||Number(rateRaw)<0){ msg.textContent='Enter a rate.'; gi('odResRate').focus(); return; }
 const rate=Math.round(Number(rateRaw))||0, pre={crew:'c',equipment:'eq',production:'px'}[type];
-STATE[type].push({id:pre+Date.now(),cat:RES_LABEL[type],sub:sub==='__new'?'':sub,name,rate,basis,history:[{d:'Today',v:rate}]});
+if(sub&&!STATE.categories[type].includes(sub)) STATE.categories[type].push(sub);
+STATE[type].push({id:pre+Date.now(),cat:RES_LABEL[type],sub,name,rate,basis,history:[{d:'Today',v:rate}]});
+odNewType=type;
 saveState(); try{ renderResources(); renderOverview(); }catch(e){}
-gi('odResName').value=''; gi('odResRate').value='';
-renderSettings();
-const m2=gi('odResMsg'); if(m2){ m2.className='od-msg ok'; m2.textContent='Added '+name+'.'; }
-gi('odResName')&&gi('odResName').focus();
+closeModal('odModal'); renderSettings();
 }
 function openCategoriesModal(){
 const box=odModalOpen(`<div class="modal-title">Categories</div><p class="od-note">Subcategories used when adding resources.</p>${RES_TYPES.map(t=>`<div class="set-card"><div class="box-label">${RES_LABEL[t]}</div><div id="setCat_${t}"></div></div>`).join('')}<div class="modal-footer-row"><button class="btn-primary" onclick="closeModal('odModal');renderSettings()">Done</button></div>`,'wide');
@@ -5909,10 +5937,13 @@ if(ADMIN_ROLES.includes(u.role)) return '<span class="ou-chip">All Modules</span
 const a=(u.access||[]).filter(x=>ACCESS_LABEL[x]);
 return a.length?['pre','prod','post'].filter(x=>a.includes(x)).map(x=>`<span class="ou-chip">${ACCESS_LABEL[x]}</span>`).join(''):'<span class="ou-chip muted">No access</span>';
 }
+function usrSortBy(k){ if(usrSort.k===k) usrSort.d=-usrSort.d; else usrSort={k,d:1}; usrPage=1; renderSettings(); }
 function usersTabHtml(){
 if(!ORG_USERS) return '<div class="od-card"><div class="od-loading">Loading users…</div></div>';
 const q=usrQ.trim().toLowerCase();
-const list=ORG_USERS.filter(u=>!q||[u.name,u.username,u.email,ROLE_LABEL[u.role],u.designation].join(' ').toLowerCase().includes(q));
+let list=ORG_USERS.filter(u=>!q||[u.name,u.username,u.email,ROLE_LABEL[u.role],u.designation].join(' ').toLowerCase().includes(q));
+if(usrSort.k){ const g=u=>({name:u.name||'',username:u.username||'',role:ROLE_LABEL[u.role]||'',status:u.status||''})[usrSort.k];
+list=list.slice().sort((a,b)=>String(g(a)).localeCompare(String(g(b)),undefined,{numeric:true,sensitivity:'base'})*usrSort.d); }
 const per=8, pages=Math.max(1,Math.ceil(list.length/per)); usrPage=Math.min(Math.max(1,usrPage),pages);
 const start=(usrPage-1)*per, slice=list.slice(start,start+per), me=ME&&ME.user&&ME.user.id;
 const rows=slice.map(u=>{
@@ -5925,11 +5956,12 @@ return `<tr class="${u.status!=='active'?'inactive':''}"><td><div class="ou-who"
 <td class="r"><button type="button" class="ou-dots" aria-label="Actions" onclick="openRowMenu(event,'${u.id}')">${ICON_DOTS}</button></td></tr>`;
 }).join('');
 const pg=[]; for(let i=1;i<=pages;i++) pg.push(`<button type="button" class="${i===usrPage?'on':''}" onclick="usrPage=${i};renderSettings()">${i}</button>`);
+const th=(k,l)=>`<th class="srt ${usrSort.k===k?'on':''}" onclick="usrSortBy('${k}')">${l}<span class="srt-ar">${usrSort.k===k?(usrSort.d>0?'↑':'↓'):'↕'}</span></th>`;
 return `<div class="od-card ou-card">
-<div class="ou-top"><h2 class="od-h2">Users (${ORG_USERS.length})</h2><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search users..." value="${esc(usrQ)}" oninput="usrQ=this.value;usrPage=1;renderSettings();const i=document.querySelector('.ou-top input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}"></label><button type="button" class="od-btn-dark" onclick="openUserModal()">${ICON_PLUS_SM}Add User</button></div>
-<div class="od-tbl-wrap"><table class="od-tbl ou-tbl"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Access</th><th>Status</th><th class="r">Actions</th></tr></thead>
+<div class="ou-top"><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search users..." value="${esc(usrQ)}" oninput="usrQ=this.value;usrPage=1;renderSettings();const i=document.querySelector('.ou-top input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}"></label><button type="button" class="od-btn-dark" onclick="openUserModal()">${ICON_PLUS_SM}Add User</button></div>
+<div class="od-tbl-wrap"><table class="od-tbl ou-tbl"><thead><tr>${th('name','Name')}${th('username','Username')}${th('role','Role')}<th>Access</th>${th('status','Status')}<th class="r">Actions</th></tr></thead>
 <tbody>${rows||`<tr class="empty"><td colspan="6">${q?'No users match your search.':'No users yet.'}</td></tr>`}</tbody></table></div>
-<div class="ou-foot"><span>${list.length?`Showing ${start+1}–${start+slice.length} of ${list.length}`:'Showing 0 of 0'}</span>${pages>1?`<div class="ou-pages"><button type="button" ${usrPage===1?'disabled':''} onclick="usrPage--;renderSettings()">${ICON_CHEV_L}</button>${pg.join('')}<button type="button" ${usrPage===pages?'disabled':''} onclick="usrPage++;renderSettings()">${ICON_CHEV_R}</button></div>`:''}</div>
+${pages>1?`<div class="ou-foot"><div class="ou-pages"><button type="button" ${usrPage===1?'disabled':''} onclick="usrPage--;renderSettings()">${ICON_CHEV_L}</button>${pg.join('')}<button type="button" ${usrPage===pages?'disabled':''} onclick="usrPage++;renderSettings()">${ICON_CHEV_R}</button></div></div>`:''}
 </div>`;
 }
 function findUser(id){ return (ORG_USERS||[]).find(u=>u.id===id); }
@@ -6047,6 +6079,10 @@ return `<div class="od-card"><h2 class="od-h2">Organization Settings</h2><div cl
 ${row('Organization Logo',orgAvatar(o,'md'),'openOrgLogoModal()')}
 ${row('Organization Name',esc(o.name),"odEditOrg('name')")}
 ${row('Initials',esc(o.short),"odEditOrg('short')")}
+${row('City',o.city?esc(o.city):'<span class="od-none">Add city</span>',"odEditOrg('city')")}
+${row('Address',o.address?esc(o.address):'<span class="od-none">Add address</span>',"odEditOrg('address')")}
+${row('Phone',o.phone?esc(o.phone):'<span class="od-none">Add phone</span>',"odEditOrg('phone')")}
+${row('Email',o.email?esc(o.email):'<span class="od-none">Add email</span>',"odEditOrg('email')")}
 ${row('Username Domain',`<span class="mono">${esc(o.domain||'—')}</span>${isSuper()?'':'<em class="od-hint">Set by the app owner</em>'}`,isSuper()?"odEditOrg('domain')":'')}
 ${isSuper()?row('Status',`<span class="ou-status ${o.status==='active'?'on':'off'}"><i></i>${o.status==='active'?'Active':'Inactive'}</span>${home?'<em class="od-hint">Your own organization stays active</em>':''}`,home?'':'odToggleOrgStatus()'):''}
 </div></div>`;
@@ -6059,11 +6095,13 @@ if(ORG_LIST) ORG_LIST=ORG_LIST.map(x=>x.id===out.org.id?out.org:x);
 renderSettings(); renderRoleBadge();
 }
 function odEditOrg(field){
-const o=curOrg(), lab={name:'Organization name',short:'Initials (up to 5 letters)',domain:'Username domain'}[field];
+const o=curOrg(), lab={name:'Organization name',short:'Initials (up to 5 letters)',domain:'Username domain',city:'City',address:'Address',phone:'Phone',email:'Email'}[field];
+const optional=['city','address','phone','email'].includes(field);
 odPrompt('Edit '+lab.split(' (')[0].toLowerCase(),lab,o[field]||'',async function(v){
 if(field==='domain'&&!/^[a-z0-9.-]+$/i.test(v)) return 'Use letters, numbers, dots and hyphens only.';
+if(field==='email'&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return 'Enter a valid email address.';
 try{ await orgUpdate({[field]:v}); return true; }catch(e){ return e.message; }
-},null,field==='domain'?'New usernames use this, e.g. name@'+(o.domain||'company.com')+'. Existing usernames don’t change.':'');
+},null,field==='domain'?'New usernames use this, e.g. name@'+(o.domain||'company.com')+'. Existing usernames don’t change.':'',{max:field==='address'?300:80,optional});
 }
 function odToggleOrgStatus(){
 const o=curOrg(), on=o.status==='active';
@@ -6097,9 +6135,11 @@ async function olSave(){ try{ await orgUpdate({logo:logoDraft.logo,color:logoDra
 function adminPageHtml(){
 const o=curOrg(), sup=isSuper();
 const opts=(ORG_LIST&&ORG_LIST.length?ORG_LIST:[o]).map(x=>`<option value="${esc(x.id)}" ${x.id===o.id?'selected':''}>${esc(x.name)}</option>`).join('');
-const crumb=sup?`<span class="c-mute">Super Admin</span><i>/</i><span class="c-mute">Manage Organization</span><i>/</i><select class="adm-sel" id="admOrgSel" aria-label="Organization" onchange="switchOrg(this.value)">${opts}</select>`
-:`<span class="c-mute">Admin</span><i>/</i><span class="c-mute">Manage Organization</span><i>/</i><span>${esc(o.name)}</span>`;
-return `<div class="page-head-row adm-head"><h1 class="page-heading adm-crumb">${crumb}</h1>${sup?`<button type="button" class="od-btn-dark" onclick="openAddOrgModal()">${ICON_PLUS_SM}Add Organization</button>`:''}</div>${orgDetailsHtml()}`;
+const crumb=sup?`<span class="c-mute">Super Admin Settings</span><i>/</i><select class="adm-sel" id="admOrgSel" aria-label="Organization" onchange="switchOrg(this.value)">${opts}</select>`
+:`<span class="c-mute">Admin Settings</span><i>/</i><span>${esc(o.name)}</span>`;
+const tabs=[['resources','Manage Resources'],['users','Users &amp; Access'],['settings','Organization Settings']];
+return `<div class="page-head-row adm-head"><h1 class="page-heading adm-crumb">${crumb}</h1>
+<div class="adm-actions"><div class="od-tabs">${tabs.map(t=>`<button type="button" class="od-tab ${orgTab===t[0]?'on':''}" onclick="setOrgTab('${t[0]}')">${t[1]}</button>`).join('')}</div>${sup?`<button type="button" class="od-btn-dark" onclick="openAddOrgModal()">${ICON_PLUS_SM}Add Organization</button>`:''}</div></div>${orgDetailsHtml()}`;
 }
 async function switchOrg(id){
 if(id===curOrg().id) return;
@@ -6207,11 +6247,12 @@ if(!ov){ ov=document.createElement('div'); ov.className='modal-overlay'; ov.id='
 const box=gi('odModalBox'); box.className='modal-box od-modal '+(cls||''); box.innerHTML='<button class="modal-close" onclick="closeModal(\'odModal\')">×</button>'+html;
 ov.classList.add('show'); return box;
 }
-function odPrompt(title,label,value,onSave,onCancel,hint){
-odModalOpen(`<div class="modal-title">${esc(title)}</div><div class="od-form"><label class="od-f full"><span>${esc(label)}</span><input class="f-input" id="opVal" value="${esc(value)}" maxlength="80"></label>${hint?`<em class="od-hint full">${esc(hint)}</em>`:''}</div><div class="od-msg err" id="opErr"></div>
+function odPrompt(title,label,value,onSave,onCancel,hint,opt){
+opt=opt||{};
+odModalOpen(`<div class="modal-title">${esc(title)}</div><div class="od-form"><label class="od-f full"><span>${esc(label)}</span><input class="f-input" id="opVal" value="${esc(value)}" maxlength="${opt.max||80}"></label>${hint?`<em class="od-hint full">${esc(hint)}</em>`:''}</div><div class="od-msg err" id="opErr"></div>
 <div class="modal-footer-row"><button class="btn-primary" id="opOk">Save</button><button class="btn-ghost" id="opCancel">Cancel</button></div>`);
 const inp=gi('opVal'); setTimeout(()=>{ inp.focus(); inp.select(); },40);
-const ok=async()=>{ const v=inp.value.trim(); if(!v){ gi('opErr').textContent='This can’t be empty.'; return; } const r=await onSave(v); if(r===true) closeModal('odModal'); else if(r) gi('opErr').textContent=r; };
+const ok=async()=>{ const v=inp.value.trim(); if(!v&&!opt.optional){ gi('opErr').textContent='This can’t be empty.'; return; } const r=await onSave(v); if(r===true) closeModal('odModal'); else if(r) gi('opErr').textContent=r; };
 gi('opOk').onclick=ok; inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); ok(); } };
 gi('opCancel').onclick=()=>{ closeModal('odModal'); if(onCancel) onCancel(); };
 }
