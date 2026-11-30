@@ -1178,7 +1178,7 @@ main{padding-left:14px;padding-right:14px}
 .dl-chip.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
 .dl-chip.on span{background:rgba(255,255,255,.2);color:#fff}
 .dl-table{border:none;border-radius:0;overflow:visible;background:none}
-.dl-tr{display:grid;grid-template-columns:108px 150px minmax(150px,1.6fr) minmax(130px,1.2fr) 150px 80px;gap:12px;align-items:center;padding:16px;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}
+.dl-tr{display:grid;grid-template-columns:112px 180px minmax(160px,1.6fr) minmax(140px,1.2fr) 170px 84px;gap:12px 36px;align-items:center;padding:16px;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}
 .dl-tr:first-child{border-top:none}
 .dl-tr:not(.dl-th):hover{background:#fafafa}
 .dl-tr.open{background:#fafafa}
@@ -1255,7 +1255,7 @@ main{padding-left:14px;padding-right:14px}
 .dl-search{max-width:none;flex-basis:100%}
 .dl-bar .btn-ghost,.dl-bar .btn-primary{flex:1}
 .dl-th{display:none}
-.dl-tr{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ver title" "film film" "link link" "fb date";row-gap:8px;padding:12px}
+.dl-tr{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ver title" "film film" "link link" "fb date";gap:8px 12px;padding:12px}
 .dl-tr .dl-lbl{display:none}
 .dl-tr .c-sel{grid-area:sel}.dl-tr .c-thumb{grid-area:thumb}.dl-tr .c-ver{grid-area:ver}.dl-tr .c-title{grid-area:title}.dl-tr .c-film{grid-area:film;max-width:160px}.dl-tr .c-link{grid-area:link}.dl-tr .c-fb{grid-area:fb}.dl-tr .c-date{grid-area:date;color:#999;font-size:12px}
 .dl-tr-draft{grid-template-areas:"ver ver" "film film" "title title" "link link" "fb date"!important}
@@ -1399,10 +1399,6 @@ select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-
 .m-only{display:none}
 .sp-stat-band{background:#f3f3f3;color:#1a1a1a;display:flex;justify-content:center;gap:26px;font-weight:600}
 .sp-stat-band+.sp-day-band{margin-top:8px}
-.rp-bar{display:flex;align-items:center;background:#f3f3f3;border-radius:14px;min-height:48px;padding:0 6px;margin:4px 0 12px}
-.rp-bar .hd-multi{margin-left:auto}
-.rp-bar #rpMeta{order:5}
-.rp-bar #rpTotal{order:4}
 @media(min-width:769px){
 .od-head .od-stats{margin-left:28px}
 .od-head .od-tabs{margin-left:auto}
@@ -1410,10 +1406,31 @@ select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-
 @media (max-width:768px){
 .m-only{display:flex}.d-only{display:none}
 .od-head .od-tabs{display:none}
-.rp-bar .hd-search:focus-within{top:0;bottom:0}
-.rp-bar{position:relative;background:none;padding:0;min-height:0;gap:6px;margin:0 0 8px}
-.rp-bar #rpTotal{margin-left:auto}
 .sp-stat-band{gap:14px;font-size:12px}
+}
+
+/* ---- Budget filter bar: sits on the table's own column grid ---- */
+.rm-bar{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.1fr) 176px 112px 118px;column-gap:12px;align-items:center;background:#f3f3f3;border-radius:14px;min-height:52px;padding:0 6px;margin:4px 0 10px}
+.rm-bar.ro{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.1fr) 112px}
+.rm-bar .hd-icon{width:28px;height:28px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:9px}
+.rm-bar .hd-icon svg{width:16px;height:16px}
+.rm-bar .hd-search{width:100%;min-width:0;height:36px;padding:0;flex:none}
+.rm-bar .hd-search input{text-align:left;padding:0;font-weight:500}
+.rm-bar select.hd-sel,.rm-bar select.hd-sel[aria-label="Category"]{width:100%;min-width:0;height:36px;padding:0 26px 0 0;background-position:right 2px center}
+.rm-bar-cell{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.25;white-space:nowrap;overflow:hidden}
+.rm-bar-cell em{font-style:normal;font-size:11px;font-weight:500;color:#8a8a8a}
+.rm-bar-cell b{font-size:14px;font-weight:600;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis}
+.rm-bar-amt{align-items:flex-end;text-align:right}
+@media (max-width:768px){
+.rm-bar,.rm-bar.ro{display:flex;position:relative;background:none;padding:0;min-height:0;gap:6px;margin:0 0 8px}
+.rm-bar .hd-search{order:1;flex:0 0 36px;width:36px}
+.rm-bar select.hd-sel,.rm-bar select.hd-sel[aria-label="Category"]{order:2;flex:0 0 36px;width:36px;min-width:36px;max-width:36px;padding:0}
+.rm-bar select.hd-sel[aria-label="Subcategory"]{order:3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M7 12h10M10 17h4'/%3E%3C/svg%3E")}
+.rm-bar .hd-icon{order:4;flex:0 0 36px;width:36px;height:36px;border-radius:12px}
+.rm-bar .hd-lbl-cell{display:none}
+.rm-bar-amt{order:5;margin-left:auto;flex:0 0 auto;width:auto;flex-direction:row;align-items:center}
+.rm-bar .hd-search:focus-within{top:0;bottom:0}
+.rm-bar.ro .rm-bar-qty{display:none}
 }
 </style>
 </head>
@@ -4587,7 +4604,7 @@ function setRpAllocatedFilter(v){ rpAllocatedFilter=v; renderProjectDetail(); }
 function renderResourcePlannerList(){
 const el=document.getElementById('rpResourceList');
 if(!el) return;
-{const tEl=document.getElementById('rpTotal'), cp=currentProject(); if(tEl&&cp) tEl.innerHTML=rpTotalHtml(resourceTotals(cp).total); const mEl=document.getElementById('rpMeta'); if(mEl&&cp) mEl.innerHTML=rpMetaHtml(cp);}
+{const cp=currentProject(); if(cp){ const t=document.getElementById('rpTotal'); if(t) t.innerHTML=rpTotalHtml(resourceTotals(cp).total); const m=rpSums(cp); const r=document.getElementById('rpRate'); if(r) r.innerHTML=rpCellHtml('Rate / day','₹'+fmt(m.rateDay)); const q=document.getElementById('rpQty'); if(q) q.innerHTML=rpCellHtml('Total qty',m.qty); }}
 const readOnly=!isAdmin();
 el.classList.toggle('rm-team-readonly',readOnly);
 const p=currentProject();
@@ -4663,26 +4680,35 @@ else { const [t,n]=v.slice(2).split('|'); rpCat=RES_LABEL[t]; rpSub=n; }
 renderProjectDetail();
 }
 function inrShort(n){ n=Number(n||0); const f=(v,u)=>(Math.round(v*100)/100).toString()+u; return n>=1e7?f(n/1e7,'Cr'):n>=1e5?f(n/1e5,'L'):n>=1e3?f(n/1e3,'K'):String(n); }
-function rpTotalHtml(t){ return `<span class="hd-lbl">Budget : ₹${fmt(t)}</span><span class="hd-ico" title="Budget ₹${fmt(t)}">₹${inrShort(t)}</span>`; }
+function setRpCat(t){ rpCat=t?RES_LABEL[t]:''; rpSub=''; renderProjectDetail(); }
+function setRpSub(v){ rpSub=v; renderProjectDetail(); }
+function rpCellHtml(label,val){ return `<em class="hd-lbl">${label}</em><b class="hd-lbl">${val}</b>`; }
+function rpTotalHtml(t){ return rpCellHtml('Total amount','₹'+fmt(t))+`<span class="hd-ico" title="Total amount ₹${fmt(t)}">₹${inrShort(t)}</span>`; }
 function rpToolbarHtml(p){
-const cur=rpComboValue();
-const opt=(v,l)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`;
-const groups=RES_TYPES.map(t=>`<optgroup label="${RES_LABEL[t]}">${opt('c:'+t,'All '+RES_LABEL[t])}${(STATE.categories[t]||[]).map(n=>opt('s:'+t+'|'+n,n)).join('')}</optgroup>`).join('');
-return `<label class="hd-seg hd-search"><input type="text" placeholder="Search" value="${esc(rpSearch)}" data-no-lock="1" oninput="setRpSearch(this.value)"></label>
-<select class="hd-seg hd-sel" data-no-lock="1" aria-label="Category" onchange="setRpCombo(this.value)"><option value="">All categories</option>${groups}</select>
-<button type="button" class="hd-seg hd-icon ${rpAllocatedFilter?'on':''}" title="${rpAllocatedFilter?'Showing selected only — click to show all':'Showing all — click to show selected only'}" aria-pressed="${rpAllocatedFilter?'true':'false'}" data-no-lock="1" onclick="setRpAllocatedFilter(!rpAllocatedFilter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></button>
-${isAdmin()?`<div class="hd-seg" id="rpTotal">${rpTotalHtml(resourceTotals(p).total)}</div>`:''}`;
+const ro=!isAdmin(), m=rpSums(p);
+const catT=(RES_TYPES.find(x=>RES_LABEL[x]===rpCat))||'';
+const catOpts=`<option value="">All categories</option>`+RES_TYPES.map(t=>`<option value="${t}" ${catT===t?'selected':''}>${RES_LABEL[t]}</option>`).join('');
+const subs=[]; (catT?[catT]:RES_TYPES).forEach(t=>(STATE.categories[t]||[]).forEach(n=>{ if(!subs.includes(n)) subs.push(n); })); subs.sort();
+const subOpts=`<option value="">All subcategories</option>`+subs.map(n=>`<option value="${esc(n)}" ${rpSub===n?'selected':''}>${esc(n)}</option>`).join('');
+const toggle=ro?'':`<button type="button" class="hd-seg hd-icon ${rpAllocatedFilter?'on':''}" title="${rpAllocatedFilter?'Showing selected only — click to show all':'Showing all — click to show selected only'}" aria-label="Selected only" aria-pressed="${rpAllocatedFilter?'true':'false'}" data-no-lock="1" onclick="setRpAllocatedFilter(!rpAllocatedFilter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></button>`;
+return `<div class="rm-bar${ro?' ro':''}">${toggle}
+<label class="hd-seg hd-search"><input type="text" placeholder="Search" value="${esc(rpSearch)}" data-no-lock="1" oninput="setRpSearch(this.value)"></label>
+<select class="hd-seg hd-sel" data-no-lock="1" aria-label="Category" onchange="setRpCat(this.value)">${catOpts}</select>
+<select class="hd-seg hd-sel" data-no-lock="1" aria-label="Subcategory" onchange="setRpSub(this.value)">${subOpts}</select>
+${ro?'':`<div class="rm-bar-cell hd-lbl-cell" id="rpRate">${rpCellHtml('Rate / day','₹'+fmt(m.rateDay))}</div>`}
+<div class="rm-bar-cell rm-bar-qty hd-lbl-cell" id="rpQty">${rpCellHtml('Total qty',m.qty)}</div>
+${ro?'':`<div class="rm-bar-cell rm-bar-amt" id="rpTotal">${rpTotalHtml(resourceTotals(p).total)}</div>`}
+</div>`;
 }
 function rpSums(p){
 let qty=0, rateDay=0;
 RES_TYPES.forEach(t=>[...new Set(p[RES_KEY[t]]||[])].filter(id=>resolveResource(t,id)).forEach(id=>{ const ln=resourceLine(p,t,id); qty+=Number(ln.qty)||0; if(ln.basis==='Per Day') rateDay+=Number(ln.rate)||0; }));
 return {qty,rateDay};
 }
-function rpMetaHtml(p){ const m=rpSums(p); return `<span>Qty : ${m.qty}</span>`+(isAdmin()?`<span>Rate / day : ₹${fmt(m.rateDay)}</span>`:''); }
 function renderBudgetingTab(p){
 return `<div id="pdBody">
-<div class="rp-bar">${rpToolbarHtml(p)}<div class="hd-seg hd-lbl hd-multi" id="rpMeta">${rpMetaHtml(p)}</div></div>
 <div class="resource-list-box">
+${rpToolbarHtml(p)}
 <div id="rpResourceList"></div>
 </div>
 <div style="height:100vh;" aria-hidden="true"></div>
