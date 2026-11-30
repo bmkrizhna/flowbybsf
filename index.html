@@ -1323,6 +1323,74 @@ body.fb-on,body.fb-on *{cursor:crosshair!important}
 .acct-foot .acct-cancel{background:#fff;color:#1a1a1a;border:1px solid #ddd}
 .acct-foot .acct-out{background:#f0f0f0;color:#1a1a1a;border:none}
 @media(max-width:420px){.acct-foot .acct-save{flex:1 1 100%}.acct-foot .acct-cancel,.acct-foot .acct-out{flex:1 1 0}}
+
+/* ---- Mobile one-row headers (phones / portrait only): icons instead of words, desktop untouched ---- */
+.hd-ico{display:none}
+@media (max-width:768px){
+.hd-lbl{display:none!important}
+.hd-ico{display:inline-flex;align-items:center;justify-content:center}
+.hd-ico svg{width:17px;height:17px}
+/* stage header: [Stage title / project] ........ [search] [filters] [add] [next] */
+.proj-head-row{flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px;padding:8px 0;min-height:52px;box-sizing:border-box;text-align:left;margin-bottom:8px}
+.pd-heading{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:0;margin:0}
+.pd-heading i{display:none}
+.pd-stage-title{font-size:15px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pd-proj-switch{font-size:12px;color:#8a8a8a;padding:0;margin:0;max-width:100%;align-items:center;min-width:0}
+.pd-proj{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pd-stat{display:none}
+.proj-head-row .pd-head-add{order:0;flex:0 0 auto;flex-wrap:nowrap;gap:6px;align-self:center;justify-content:flex-end}
+.proj-head-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.pd-head-new{display:flex}
+.pd-stage-actions{gap:6px;flex-wrap:nowrap}
+.hd-seg{padding:0;height:36px}
+.hd-icon,.hd-btn,.pd-head-new .btn-ghost,.hd-search,select.hd-sel{flex:0 0 36px;width:36px;min-width:36px;height:36px;padding:0;margin:0;border:none;border-radius:12px;background-color:#f0f0f0;display:inline-flex;align-items:center;justify-content:center;gap:0}
+.hd-btn.strong{background-color:#1a1a1a;color:#fff}
+.hd-icon.on{background-color:#1a1a1a;color:#fff}
+.hd-icon svg{width:17px;height:17px}
+.pd-head-new .btn-ghost svg{width:17px;height:17px}
+.pd-icon-btn.has-lbl{width:36px;height:36px;border-radius:12px}
+#rpTotal{flex:0 0 auto;width:auto;min-width:0;padding:0 4px;background:none;font-size:12px;font-weight:700;color:#1a1a1a}
+.hd-prog{font-size:12px;font-weight:600;color:#555}
+.hd-prog b{font-weight:700;color:#1a1a1a}
+/* search collapses to an icon, expands over the whole row while focused */
+.hd-search{position:relative;overflow:visible;cursor:pointer}
+.hd-search::before{content:'';position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:1}
+.hd-search input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;margin:0;border-radius:12px;cursor:pointer;font-size:16px}
+.hd-search:has(input:not(:placeholder-shown)){background-color:var(--accent-bg)}
+.hd-search:focus-within{position:absolute;left:0;right:0;top:3px;bottom:3px;width:auto;height:auto;min-width:0;flex:none;z-index:6;background-color:#f0f0f0;justify-content:flex-start}
+.hd-search:focus-within::before{left:14px;margin-left:0}
+.hd-search:focus-within input{opacity:1;padding:0 14px 0 42px;cursor:text;text-align:left}
+/* category filter: icon-only native picker */
+select.hd-sel{-webkit-appearance:none;appearance:none;color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18l-7 8.5V20l-4-2v-4.5L3 5Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:17px;font-size:16px;cursor:pointer}
+select.hd-sel option,select.hd-sel optgroup{color:#1a1a1a}
+select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-bg)}
+/* admin pill: one row = organization | tabs as icons | add */
+.adm-pill{flex-wrap:nowrap;padding:6px;gap:6px;align-items:center;min-height:48px}
+.adm-pill .adm-crumb{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden}
+.adm-pill .adm-crumb .c-mute,.adm-pill .adm-crumb i{display:none}
+.adm-pill .adm-sel{max-width:100%}
+.adm-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.adm-pill .od-tabs{flex:0 0 auto;overflow:visible;background:none;padding:0;gap:4px;align-self:center}
+.adm-pill .od-tab{flex:0 0 36px;width:36px;height:36px;margin:0;padding:0;border-radius:12px}
+.adm-pill .od-btn-dark{flex:0 0 36px;width:36px;height:36px;padding:0;margin:0 0 0 2px;border-radius:12px}
+.adm-pill .od-btn-dark svg{width:17px;height:17px}
+/* resource / user toolbars: one row */
+.od-tools,.ou-top{flex-wrap:nowrap;gap:4px;padding:6px;align-items:center;min-height:48px}
+.od-tools .od-search,.ou-top .od-search{flex:1 1 0;min-width:0;height:36px;padding:0 10px;background:#fff;border-radius:12px}
+.od-tools .od-filter,.od-tools .od-btn-ghost,.od-tools .od-btn-dark,.ou-top .od-btn-dark{flex:0 0 36px;width:36px;min-width:36px;height:36px;padding:0;margin:0;border-radius:12px}
+.od-tools .od-btn-ghost{background:#fff}
+.od-tools .od-btn-dark svg,.ou-top .od-btn-dark svg{width:17px;height:17px}
+.od-tools .od-btn-ghost .hd-ico svg{width:17px;height:17px}
+.od-tools .od-filter{-webkit-appearance:none;appearance:none;color:transparent;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18l-7 8.5V20l-4-2v-4.5L3 5Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:17px;font-size:16px;cursor:pointer}
+.od-tools #odFSub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M7 12h10M10 17h4'/%3E%3C/svg%3E")}
+.od-tools .od-filter option{color:#1a1a1a}
+.od-tools .od-filter:has(option[value=""]:not(:checked)){background-color:var(--accent-bg)}
+/* projects page: title + search on one row */
+.page-head-row{flex-direction:row;align-items:center;gap:10px;flex-wrap:nowrap}
+.page-head-row .page-heading{flex:0 0 auto}
+.page-head-row .search-filter-row{flex:1 1 0;min-width:0;width:auto}
+.page-head-row .page-search-input{width:100%;min-width:0;flex:1 1 auto!important;max-width:none!important}
+}
 </style>
 </head>
 <body>
@@ -3338,7 +3406,7 @@ renderSidebarNav();
 
 const hAdd=document.getElementById('pdHeadAdd'), hView=document.getElementById('pdHeadView');
 const hNew=document.getElementById('pdHeadNew');
-if(hNew) hNew.innerHTML=(currentTab==='brief'&&isAdmin())?`<button class="btn-ghost ov-new-btn" data-no-lock="1" onclick="openNewProjectModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg>New Project</button>`:'';
+if(hNew) hNew.innerHTML=(currentTab==='brief'&&isAdmin())?`<button class="btn-ghost ov-new-btn" title="New project" aria-label="New project" data-no-lock="1" onclick="openNewProjectModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg><span class="hd-lbl">New Project</span></button>`:'';
 if(hAdd&&hView){
 if(currentTab==='budgeting'){
 hAdd.innerHTML=rpToolbarHtml(p); hView.innerHTML='';
@@ -4493,7 +4561,7 @@ function setRpAllocatedFilter(v){ rpAllocatedFilter=v; renderProjectDetail(); }
 function renderResourcePlannerList(){
 const el=document.getElementById('rpResourceList');
 if(!el) return;
-{const tEl=document.getElementById('rpTotal'), cp=currentProject(); if(tEl&&cp) tEl.textContent='Budget : ₹'+fmt(resourceTotals(cp).total);}
+{const tEl=document.getElementById('rpTotal'), cp=currentProject(); if(tEl&&cp) tEl.innerHTML=rpTotalHtml(resourceTotals(cp).total);}
 const readOnly=!isAdmin();
 el.classList.toggle('rm-team-readonly',readOnly);
 const p=currentProject();
@@ -4568,6 +4636,8 @@ else if(v.startsWith('c:')){ rpCat=RES_LABEL[v.slice(2)]; rpSub=''; }
 else { const [t,n]=v.slice(2).split('|'); rpCat=RES_LABEL[t]; rpSub=n; }
 renderProjectDetail();
 }
+function inrShort(n){ n=Number(n||0); const f=(v,u)=>(Math.round(v*100)/100).toString()+u; return n>=1e7?f(n/1e7,'Cr'):n>=1e5?f(n/1e5,'L'):n>=1e3?f(n/1e3,'K'):String(n); }
+function rpTotalHtml(t){ return `<span class="hd-lbl">Budget : ₹${fmt(t)}</span><span class="hd-ico" title="Budget ₹${fmt(t)}">₹${inrShort(t)}</span>`; }
 function rpToolbarHtml(p){
 const cur=rpComboValue();
 const opt=(v,l)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`;
@@ -4575,7 +4645,7 @@ const groups=RES_TYPES.map(t=>`<optgroup label="${RES_LABEL[t]}">${opt('c:'+t,'A
 return `<label class="hd-seg hd-search"><input type="text" placeholder="Search" value="${esc(rpSearch)}" data-no-lock="1" oninput="setRpSearch(this.value)"></label>
 <select class="hd-seg hd-sel" data-no-lock="1" aria-label="Category" onchange="setRpCombo(this.value)"><option value="">All categories</option>${groups}</select>
 <button type="button" class="hd-seg hd-icon ${rpAllocatedFilter?'on':''}" title="${rpAllocatedFilter?'Showing selected only — click to show all':'Showing all — click to show selected only'}" aria-pressed="${rpAllocatedFilter?'true':'false'}" data-no-lock="1" onclick="setRpAllocatedFilter(!rpAllocatedFilter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></button>
-${isAdmin()?`<div class="hd-seg" id="rpTotal">Budget : ₹${fmt(resourceTotals(p).total)}</div>`:''}`;
+${isAdmin()?`<div class="hd-seg" id="rpTotal">${rpTotalHtml(resourceTotals(p).total)}</div>`:''}`;
 }
 function renderBudgetingTab(p){
 return `<div id="pdBody">
@@ -4594,11 +4664,11 @@ let total=0,done=0;
 days.forEach(d=>{ const c=dayShotCounts(d); total+=c.total; done+=c.done; });
 const left=total-done;
 const has=days.some(d=>(d.scenes||[]).length>0);
-return hdSearchHtml('shootTracking')+(has?`<div class="hd-seg"><b>${done}</b>&nbsp;of ${total} shots done</div><div class="hd-seg">${left?left+' left':'All done'}</div>`:'');
+return hdSearchHtml('shootTracking')+(has?`<div class="hd-seg" title="${done} of ${total} shots done"><span class="hd-lbl"><b>${done}</b>&nbsp;of ${total} shots done</span><span class="hd-ico hd-prog"><b>${done}</b>/${total}</span></div><div class="hd-seg hd-lbl">${left?left+' left':'All done'}</div>`:'');
 }
 function planHeadHtml(p){
 const days=p.days||[]; let scenes=0; days.forEach(d=>scenes+=(d.scenes||[]).length);
-return hdSearchHtml('shotPlanning')+`<div class="hd-seg hd-multi"><span>Days : ${days.length}</span><span>Scenes : ${scenes}</span><span>Shots : ${projShots(p).total}</span></div>`+(isAdmin()?`<button type="button" class="hd-seg hd-btn" data-no-lock="1" onclick="openAddItemModal()">+ Add</button>`:'');
+return hdSearchHtml('shotPlanning')+`<div class="hd-seg hd-multi hd-lbl"><span>Days : ${days.length}</span><span>Scenes : ${scenes}</span><span>Shots : ${projShots(p).total}</span></div>`+(isAdmin()?`<button type="button" class="hd-seg hd-btn" title="Add" aria-label="Add" data-no-lock="1" onclick="openAddItemModal()"><span class="hd-lbl">+ Add</span><span class="hd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>`:'');
 }
 let hdQ={shotPlanning:'',shootTracking:''};
 function hdSearch(tab,v){ hdQ[tab]=v; applyHdFilter(); }
@@ -4686,7 +4756,7 @@ return `<div id="pdBody" class="dl">${dlListHtml(p)}</div>`;
 }
 function dlHeadBarHtml(){
 return `<label class="hd-seg hd-search"><input type="text" placeholder="Search" value="${esc(RV.q)}" oninput="dlSetQ(this.value)" data-no-lock="1"></label>
-${RV.adding?`<button type="button" class="hd-seg hd-btn" data-no-lock="1" onclick="dlCancelAdd()">Cancel</button><button type="button" class="hd-seg hd-btn strong" data-no-lock="1" onclick="dlSaveNewVersion()">Save Version</button>`:`<button type="button" class="hd-seg hd-btn" data-no-lock="1" onclick="dlStartAdd()">Add Version +</button>`}`;
+${RV.adding?`<button type="button" class="hd-seg hd-btn" title="Cancel" aria-label="Cancel" data-no-lock="1" onclick="dlCancelAdd()"><span class="hd-lbl">Cancel</span><span class="hd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button><button type="button" class="hd-seg hd-btn strong" title="Save version" aria-label="Save version" data-no-lock="1" onclick="dlSaveNewVersion()"><span class="hd-lbl">Save Version</span><span class="hd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"/></svg></span></button>`:`<button type="button" class="hd-seg hd-btn" title="Add version" aria-label="Add version" data-no-lock="1" onclick="dlStartAdd()"><span class="hd-lbl">Add Version +</span><span class="hd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>`}`;
 }
 function dlListHtml(p){
 RV.f='all';
@@ -5913,10 +5983,10 @@ function resSortBy(k){ if(resSort.k===k) resSort.d=-resSort.d; else resSort={k,d
 function resourcesTabHtml(){
 return `<div class="od-card od-tcard">
 <div class="od-tools"><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search resources" value="${esc(resQ)}" oninput="resQ=this.value;renderResRows()"></label>
-<select class="od-in od-sel od-filter" id="odFCat" onchange="resCat=this.value;resSubF='';gi('odFSub').innerHTML=resSubOptions();renderResRows()"><option value="">All categories</option>${RES_TYPES.map(t=>`<option value="${t}" ${t===resCat?'selected':''}>${RES_LABEL[t]}</option>`).join('')}</select>
-<select class="od-in od-sel od-filter" id="odFSub" onchange="resSubF=this.value;renderResRows()">${resSubOptions()}</select>
-<button type="button" class="od-btn-ghost" onclick="openCategoriesModal()">Categories</button>
-<button type="button" class="od-btn-dark" onclick="openAddResourceModal()">${ICON_PLUS_SM}Add Resource</button></div>
+<select class="od-in od-sel od-filter" id="odFCat" aria-label="Category" onchange="resCat=this.value;resSubF='';gi('odFSub').innerHTML=resSubOptions();renderResRows()"><option value="">All categories</option>${RES_TYPES.map(t=>`<option value="${t}" ${t===resCat?'selected':''}>${RES_LABEL[t]}</option>`).join('')}</select>
+<select class="od-in od-sel od-filter" id="odFSub" aria-label="Subcategory" onchange="resSubF=this.value;renderResRows()">${resSubOptions()}</select>
+<button type="button" class="od-btn-ghost" title="Categories" aria-label="Categories" onclick="openCategoriesModal()"><span class="hd-lbl">Categories</span><span class="hd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9.5 9.5a1.4 1.4 0 0 1 0 2L15.5 20.5a1.4 1.4 0 0 1-2 0L3 12Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span></button>
+<button type="button" class="od-btn-dark" title="Add resource" aria-label="Add resource" onclick="openAddResourceModal()">${ICON_PLUS_SM}<span class="hd-lbl">Add Resource</span></button></div>
 <div class="od-tbl-wrap"><table class="od-tbl od-res"><thead id="odResHead"></thead><tbody id="odResRows"></tbody></table></div>
 </div>`;
 }
@@ -5992,7 +6062,7 @@ return `<tr class="${u.status!=='active'?'inactive':''}"><td><div class="ou-who"
 const pg=[]; for(let i=1;i<=pages;i++) pg.push(`<button type="button" class="${i===usrPage?'on':''}" onclick="usrPage=${i};renderSettings()">${i}</button>`);
 const th=(k,l)=>`<th class="srt ${usrSort.k===k?'on':''}" onclick="usrSortBy('${k}')">${l}<span class="srt-ar">${usrSort.k===k?(usrSort.d>0?'↑':'↓'):'↕'}</span></th>`;
 return `<div class="od-card ou-card">
-<div class="ou-top"><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search users..." value="${esc(usrQ)}" oninput="usrQ=this.value;usrPage=1;renderSettings();const i=document.querySelector('.ou-top input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}"></label><button type="button" class="od-btn-dark" onclick="openUserModal()">${ICON_PLUS_SM}Add User</button></div>
+<div class="ou-top"><label class="od-search">${ICON_SEARCH_SM}<input placeholder="Search users..." value="${esc(usrQ)}" oninput="usrQ=this.value;usrPage=1;renderSettings();const i=document.querySelector('.ou-top input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}"></label><button type="button" class="od-btn-dark" title="Add user" aria-label="Add user" onclick="openUserModal()">${ICON_PLUS_SM}<span class="hd-lbl">Add User</span></button></div>
 <div class="od-tbl-wrap"><table class="od-tbl ou-tbl"><thead><tr>${th('name','Name')}${th('username','Username')}${th('role','Role')}<th>Access</th>${th('status','Status')}<th class="r">Actions</th></tr></thead>
 <tbody>${rows||`<tr class="empty"><td colspan="6">${q?'No users match your search.':'No users yet.'}</td></tr>`}</tbody></table></div>
 ${pages>1?`<div class="ou-foot"><div class="ou-pages"><button type="button" ${usrPage===1?'disabled':''} onclick="usrPage--;renderSettings()">${ICON_CHEV_L}</button>${pg.join('')}<button type="button" ${usrPage===pages?'disabled':''} onclick="usrPage++;renderSettings()">${ICON_CHEV_R}</button></div></div>`:''}
@@ -6172,8 +6242,9 @@ const opts=(ORG_LIST&&ORG_LIST.length?ORG_LIST:[o]).map(x=>`<option value="${esc
 const crumb=sup?`<span class="c-mute">Super Admin Settings</span><i>/</i><select class="adm-sel" id="admOrgSel" aria-label="Organization" onchange="switchOrg(this.value)">${opts}</select>`
 :`<span class="c-mute">Admin Settings</span><i>/</i><span>${esc(o.name)}</span>`;
 const tabs=[['resources','Manage Resources'],['users','Users &amp; Access'],['settings','Organization Settings']];
+const TAB_IC={'resources': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>', 'users': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.8c2 .6 3.1 2.3 3.5 5.2"/></svg>', 'settings': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'};
 return `<div class="adm-pill"><h1 class="page-heading adm-crumb">${crumb}</h1>
-<div class="adm-actions"><div class="od-tabs">${tabs.map(t=>`<button type="button" class="od-tab ${orgTab===t[0]?'on':''}" onclick="setOrgTab('${t[0]}')">${t[1]}</button>`).join('')}</div>${sup?`<button type="button" class="od-btn-dark" onclick="openAddOrgModal()">${ICON_PLUS_SM}Add Organization</button>`:''}</div></div>${orgDetailsHtml()}`;
+<div class="adm-actions"><div class="od-tabs">${tabs.map(t=>`<button type="button" class="od-tab ${orgTab===t[0]?'on':''}" title="${t[1]}" aria-label="${t[1]}" onclick="setOrgTab('${t[0]}')"><span class="hd-lbl">${t[1]}</span><span class="hd-ico">${TAB_IC[t[0]]}</span></button>`).join('')}</div>${sup?`<button type="button" class="od-btn-dark" title="Add organization" aria-label="Add organization" onclick="openAddOrgModal()">${ICON_PLUS_SM}<span class="hd-lbl">Add Organization</span></button>`:''}</div></div>${orgDetailsHtml()}`;
 }
 async function switchOrg(id){
 if(id===curOrg().id) return;
