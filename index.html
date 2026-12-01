@@ -94,7 +94,7 @@ body.sidebar-collapsed .sidebar-user{padding:13px 0 13px 14px}
 body.sidebar-collapsed .sidebar-user-name{opacity:0;width:0}
 /* ---- Top strip: greeting / logo / location+clock, all in one sticky header ---- */
 .main-col{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:6px 32px;border-bottom:1px solid #eee;position:sticky;top:0;background:var(--page-bg);z-index:20}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 32px;border-bottom:1px solid #eee;position:sticky;top:0;background:var(--page-bg);z-index:20}
 .topbar-logo{display:flex;justify-content:center;cursor:pointer}
 .topbar-logo img{height:34px;width:auto;display:block}
 .topbar-left{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:#1a1a1a;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -169,7 +169,7 @@ main:has(#projectDetail.active){padding-top:0}
 /* ---- Dashboard v3 (reference layout) ---- */
 
 /* org / users / account pages — app-default sizes (15px headings, 14px text, 13px tables & buttons) */
-.set-page{max-width:1240px}
+.set-page{max-width:none}
 .adm-head{margin-bottom:14px}
 .adm-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:600;line-height:1.2}
 .adm-crumb .c-mute{color:#8a8a8a}
@@ -183,7 +183,7 @@ main:has(#projectDetail.active){padding-top:0}
 .adm-pill .od-tab{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:36px;margin:6px 0;font-size:14px;font-weight:500;color:#1a1a1a;border-radius:9px;padding:0 12px}
 .adm-pill .od-tab:hover{background:rgba(0,0,0,.04)}
 .adm-pill .od-tab.on{background:#fff;color:#1a1a1a}
-.adm-pill .od-btn-dark{height:36px;padding:0 20px;margin:0 0 0 6px;flex-shrink:0}
+.adm-pill .od-btn-dark{height:36px;padding:0 20px;margin:0 0 0 auto;flex-shrink:0}
 .adm-sel:disabled{opacity:.6;cursor:default}
 .mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .od-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px 20px;margin-bottom:14px}
@@ -624,7 +624,8 @@ input:disabled.f-input,textarea:disabled.f-input{background:#fafafa;color:#444;b
 select:disabled.f-input{background-color:#fafafa;color:#444;border-color:#eee}
 .brief-top-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:stretch;margin-bottom:16px}
 .brief-thumb-box,.brief-details-box{margin-bottom:0;display:flex;flex-direction:column}
-.brief-thumb-box .thumb-box{flex:1;height:auto;min-height:220px}
+.brief-thumb-box .thumb-box{flex:none;height:auto;min-height:0;aspect-ratio:16/9;width:100%;border:none;background:#f3f3f3}
+.brief-top-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
 .form-grid.cols-2{grid-template-columns:1fr 1fr}
 .worksheet-area{min-height:360px;resize:vertical}
 .brief-delete-btn{display:block;width:100%;background:none;border:1.5px solid #f0c9ce;color:#b3244b;border-radius:12px;padding:13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -1178,7 +1179,7 @@ main{padding-left:14px;padding-right:14px}
 .dl-chip.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
 .dl-chip.on span{background:rgba(255,255,255,.2);color:#fff}
 .dl-table{border:none;border-radius:0;overflow:visible;background:none}
-.dl-tr{display:grid;grid-template-columns:112px 180px minmax(160px,1.6fr) minmax(140px,1.2fr) 170px 84px;gap:12px 36px;align-items:center;padding:16px;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}
+.dl-tr{display:grid;grid-template-columns:104px 168px minmax(160px,360px) minmax(110px,180px) 134px 62px;gap:12px 28px;justify-content:start;align-items:center;padding:16px;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}
 .dl-tr:first-child{border-top:none}
 .dl-tr:not(.dl-th):hover{background:#fafafa}
 .dl-tr.open{background:#fafafa}
@@ -1221,7 +1222,13 @@ main{padding-left:14px;padding-right:14px}
 .dl-plink{margin-top:10px;font-size:13px}
 .dl-plink a{color:#555;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
 .dl-plink a:hover{text-decoration:underline}
-.dl-fbp{border:1px solid #e5e5e5;border-radius:10px;padding:16px;background:#fff;max-height:70vh;overflow-y:auto}
+.dl-dgrid{grid-template-rows:auto auto}
+.dl-pl{display:contents}
+.dl-pl .vw-player{grid-column:1;grid-row:1}
+.dl-pl .dl-plink{grid-column:1;grid-row:2}
+.dl-fbp{grid-column:2;grid-row:1;align-self:stretch;position:relative;border:1px solid #e5e5e5;border-radius:10px;background:#fff;overflow:hidden;min-height:0}
+.dl-fbp-in{position:absolute;inset:0;overflow-y:auto;padding:0 16px 16px}
+.dl-fbp-in .dl-fbhead{position:sticky;top:0;z-index:2;background:#fff;margin:0;padding:16px 0 10px;border-bottom:1px solid #f0f0f0}
 .dl-fbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .dl-fbhead h3{margin:0;font-size:15px;font-weight:800}
 .dl-fbempty{padding:22px 4px;text-align:center;font-size:13px;color:#777}
@@ -1248,7 +1255,11 @@ main{padding-left:14px;padding-right:14px}
 .proj-menu button.danger{color:#b3244b}
 @media (max-width:900px){
 .dl-dgrid{grid-template-columns:minmax(0,1fr)}
-.dl-fbp{max-height:none}
+.dl-pl .vw-player{grid-column:1;grid-row:1}.dl-pl .dl-plink{grid-column:1;grid-row:2}
+.dl-fbp{grid-column:1;grid-row:3;position:static;overflow:visible}
+.dl-fbp-in{position:static;overflow:visible;padding:0}
+.dl-fbp-in .dl-fbhead{position:static;padding:0 0 6px;border-bottom:none}
+.dl-fbp{padding:16px}
 }
 @media (max-width:720px){
 .dl-chips{flex-basis:100%}
@@ -3733,7 +3744,7 @@ ${p.thumbnail?`<img src="${p.thumbnail}" class="thumb-preview">`:'Click to uploa
 <div><span class="field-label">Client</span><input class="f-input" value="${esc(p.client==='—'?'':p.client)}" placeholder="Client" onchange="updateMeta('client',this.value)"></div>
 <div><span class="field-label">Type</span><select class="f-input" onchange="updateFormat('type',this.value)">${typeOptionsHtml(splitFormat(p.format).type)}</select></div>
 <div><span class="field-label">Run time (min)</span><input class="f-input" type="number" min="0" value="${esc((splitFormat(p.format).runtime.match(/\d+/)||[''])[0])}" placeholder="e.g. 10" onchange="updateFormat('runtime',this.value)"></div>
-<div><span class="field-label">Genre / mood</span><input class="f-input" value="${esc(b.genre||'')}" placeholder="e.g. Playful drama" onchange="updateBrief('genre',this.value);setTimeout(renderProjectDetail,0)"></div>
+<div><span class="field-label">Genre / mood</span><select class="f-input" onchange="updateBrief('genre',this.value);setTimeout(renderProjectDetail,0)">${genreOptionsHtml(b.genre||'')}</select></div>
 <div><span class="field-label">Project Start Date</span><input class="f-input" type="date" value="${p.startDate||''}" onchange="updateMeta('startDate',this.value)"></div>
 <div><span class="field-label">First shoot day</span><input class="f-input" type="text" value="${fmtDateShort(p.first)||''}" disabled title="Fetched automatically from the earliest scheduled day in Shot Planner"></div>
 <div><span class="field-label">Wrap (last shoot day)</span><input class="f-input" type="text" value="${fmtDateShort(p.wrap)||''}" disabled title="Fetched automatically from the latest scheduled day in Shot Planner"></div>
@@ -3764,6 +3775,11 @@ renderSidebarNav(); renderOverview(); renderCompleted();
 },{confirmLabel:'Delete'});
 }
 function updateBrief(field,val){ const p=currentProject(); p.brief[field]=val; saveProjectChange(p); }
+const PROJECT_GENRES=['Drama','Comedy','Documentary','Thriller','Horror','Romance','Action','Adventure','Sci-Fi','Fantasy','Animation','Mystery','Family','Musical','Historical','Experimental','Other'];
+function genreOptionsHtml(cur){
+const list=!cur||PROJECT_GENRES.includes(cur)?PROJECT_GENRES:[cur,...PROJECT_GENRES];
+return `<option value="" ${cur?'':'selected'}>Select genre</option>`+list.map(g=>`<option value="${esc(g)}" ${g===cur?'selected':''}>${esc(g)}</option>`).join('');
+}
 const PROJECT_TYPES=['Short film','Documentary','Music video','Feature film','Commercial','Web series','Other'];
 function typeOptionsHtml(cur){
 const list=PROJECT_TYPES.includes(cur)||!cur?PROJECT_TYPES:[cur,...PROJECT_TYPES];
@@ -5051,7 +5067,7 @@ return `<div class="dl-expand" id="dl-exp-${ver.id}">
 <div class="dl-dhead" onclick="dlOpen('${ver.id}')" title="Collapse"><div class="dl-dtitle"><h2>v${ver.num} ${esc(ver.title||'')}</h2><div class="dl-dsub">${esc(video.name)} · ${fmtDateShort(ver.date)}</div></div>
 <div class="dl-dact"><span id="dlExpStatus">${dlStatusPill(ver.status)}</span><button type="button" class="dl-dots" aria-label="More" onclick="dlDetailMenu(event,'${ver.id}')">⋯</button></div></div>
 <div class="dl-dgrid"><div class="dl-pl"><div class="vw-player" id="dlPlayer"></div><div class="dl-plink" id="dlPlink"></div></div>
-<aside class="dl-fbp" id="dlFbPanel">${dlPanelHtml(p,ver)}</aside></div>
+<aside class="dl-fbp"><div class="dl-fbp-in" id="dlFbPanel">${dlPanelHtml(p,ver)}</div></aside></div>
 </div>`;
 }
 var DLDRAFT=null;
