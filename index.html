@@ -1461,6 +1461,51 @@ select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-
 @media (max-width:768px){
 #pdContent{padding-top:6px}
 }
+
+/* ---- Shoot Tracker cards (2 Dec reference) ---- */
+.sched-grid{gap:14px}
+.sched-card{min-height:184px;padding:14px}
+.sched-card.day{background:var(--accent-bg);border:1px solid transparent;align-items:center;justify-content:center;text-align:center;gap:0}
+.sched-day-label{font-weight:700;font-size:24px;color:#1a1a1a;line-height:1.2}
+.sched-day-meta{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px}
+.sched-day-date{font-size:14px;color:#6b5a16;margin:0}
+.sched-day-prog{font-size:14px;font-weight:600;color:#1a1a1a;margin:0;padding-left:12px;border-left:1px solid rgba(0,0,0,.18);line-height:1.1}
+.sched-wrap-btn{margin-top:18px;border-radius:12px;font-size:14px;font-weight:600;padding:0 22px;height:40px}
+.sched-wrap-done{margin-top:18px;font-size:14px}
+.sched-card.shot{background:#fff;border:1px solid #e5e5e5;gap:10px;cursor:default}
+.sched-card.shot:hover,.sched-card.activity:hover{box-shadow:none}
+.sched-card.activity{cursor:default;gap:10px}
+.sched-top-row{display:flex;gap:8px;align-items:stretch;min-height:0}
+.sched-badge,.sched-tag{display:flex;align-items:center;justify-content:center;height:34px;background:#f0f0f0;border-radius:10px;font-size:14px;font-weight:700;color:#1a1a1a;padding:0 14px}
+.sched-tag{flex:1;min-width:0;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-actions{display:flex;gap:6px;margin:0;justify-content:stretch}
+.sched-sbtn{flex:1 1 0;height:36px;border:none;border-radius:10px;background:#f0f0f0;color:#555;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,color .15s}
+.sched-sbtn:hover{background:#e6e6e6}
+.sched-sbtn svg{width:17px;height:17px}
+.sched-sbtn.on{background:#fbe3a0;color:#1a1a1a}
+.sched-sbtn.no.on{background:#fde2e1;color:#b23b35}
+.sched-sbtn.on[title="Postponed"]{cursor:default}
+.sched-card.activity .sched-sbtn{background:#fff}
+.sched-card.activity .sched-sbtn.on{background:#fbe3a0}
+.sched-card.activity .sched-sbtn.no.on{background:#fde2e1}
+.sched-sbtn.just-set{animation:tr-pop .3s ease}
+.sched-sbtn.drawing .tr-check-path{stroke-dashoffset:24;animation:tr-draw .3s ease forwards}
+.sched-desc{font-size:13.5px;line-height:1.35;margin-top:2px}
+.sched-icon-wrap{gap:6px;padding:0}
+.sched-icon-wrap svg{width:22px;height:22px}
+@media(max-width:768px){
+.sched-card{min-height:0;padding:10px}
+.sched-card.day{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 14px;margin-top:8px;min-height:0}
+.sched-day-label{font-size:17px}
+.sched-day-meta{margin:0 0 0 auto;gap:8px;font-size:12px}
+.sched-day-date,.sched-day-prog{font-size:12px}
+.sched-day-prog{padding-left:8px}
+.sched-wrap-btn{margin:0;height:34px;font-size:13px;padding:0 14px}
+.sched-wrap-done{margin:0}
+.sched-card.shot,.sched-card.activity{min-height:150px}
+.sched-badge,.sched-tag{height:30px;font-size:12px;padding:0 10px;border-radius:9px}
+.sched-sbtn{height:34px}
+}
 </style>
 </head>
 <body>
@@ -3952,10 +3997,8 @@ const c=dayShotCounts(d);
 const wrapped=d.status==='Completed';
 const isToday=!!d.date && d.date===todayISO();
 return `<div class="sched-card day${isToday?' today':''}">
-<div class="sched-day-icon">${ICON_CAL_PLAIN}</div>
-<div class="sched-day-label">Day ${di+1}${isToday?' · Today':''}</div>
-<div class="sched-day-date">${esc(fmtDateShort(d.date))||'No date'}</div>
-<div class="sched-day-prog">${c.done}/${c.total} shots</div>
+<div class="sched-day-label">Day ${di+1}</div>
+<div class="sched-day-meta"><span class="sched-day-date">${esc(fmtDateShort(d.date))||'No date'}${isToday?' · Today':''}</span><span class="sched-day-prog">${c.done}/${c.total} shots</span></div>
 ${wrapped?'<span class="sched-wrap-done">Wrapped</span>':`<button type="button" class="sched-wrap-btn" data-no-lock="1" onclick="wrapDay(${di})">Wrap day</button>`}
 </div>`;
 }
@@ -3989,25 +4032,17 @@ return `<div class="sched-status-dot ${cls}">${icon}</div>`;
 function scheduleShotCardHtml(sh,r,anchorId,trackerMode){
 const tags=[sh.size,sh.movement].filter(v=>v && v!=='—');
 const tag=tags[0]||'';
-const isDone=sh.status==='Completed';
-const front=`<div class="sched-flip-face sched-flip-front" onclick="flipShotCard('${anchorId}',event)">
-<div class="sched-top-row"><span class="sched-badge">${esc(r.num)}</span>${tag?`<span class="sched-tag">${esc(tag)}</span>`:'<span></span>'}</div>
-<div class="sched-icon-wrap">${sh.image?`<img src="${sh.image}">`:ICON_SCENE}</div>
+return `<div class="sched-card shot">
+<div class="sched-top-row"><span class="sched-badge">${esc(r.num)}</span>${tag?`<span class="sched-tag">${esc(tag)}</span>`:''}</div>
+${scheduleActionsHtml('shot',anchorId,sh.status)}
 <div class="sched-desc">${esc(sh.desc)||'Untitled shot'}</div>
-${scheduleStatusDotHtml(sh.status)}
 </div>`;
-const back=`<div class="sched-flip-face sched-flip-back" onclick="flipShotCard('${anchorId}',event)">${scheduleActionsHtml('shot',anchorId,sh.status)}</div>`;
-return `<div class="sched-card shot sched-flip" id="flip-${anchorId}"><div class="sched-flip-inner">${front}${back}</div></div>`;
 }
 function scheduleActivityCardHtml(a,d,anchorId,trackerMode){
-const isDone=a.status==='Completed';
-const front=`<div class="sched-flip-face sched-flip-front" onclick="flipShotCard('${anchorId}',event)">
-<div class="sched-icon-wrap">${ICON_COFFEE}</div>
-<div class="sched-activity-title">${esc(activityDisplayText(a,d.date))}</div>
-${scheduleStatusDotHtml(a.status)}
+return `<div class="sched-card activity">
+<div class="sched-icon-wrap">${ICON_COFFEE}<div class="sched-activity-title">${esc(activityDisplayText(a,d.date))}</div></div>
+${scheduleActionsHtml('activity',anchorId,a.status)}
 </div>`;
-const back=`<div class="sched-flip-face sched-flip-back" onclick="flipShotCard('${anchorId}',event)">${scheduleActionsHtml('activity',anchorId,a.status)}</div>`;
-return `<div class="sched-card activity sched-flip" id="flip-${anchorId}"><div class="sched-flip-inner">${front}${back}</div></div>`;
 }
 function flipShotCard(anchorId,ev){
 if(ev&&ev.stopPropagation) ev.stopPropagation();
@@ -4019,11 +4054,17 @@ if(inner) inner.classList.toggle('flipped');
 function scheduleActionsHtml(kind,anchorId,status){
 const parts=anchorId.split('-'); // item-di-si-idx
 const di=parts[1], si=parts[2], idx=parts[3];
-return `<div class="sched-actions" onclick="event.stopPropagation()">
-<button type="button" class="tr-status-icon sched-action-btn ${status==='Completed'?'active completed':''}" title="Completed" onclick="setTrackStatus(${di},${si},${idx},'${kind}','Completed',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline class="tr-check-path" points="4 12 9 17 20 6"/></svg></button>
-<button type="button" class="tr-status-icon sched-action-btn ${status==='Postponed'?'active postponed':''}" title="Postponed" onclick="setTrackStatus(${di},${si},${idx},'${kind}','Postponed',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-<button type="button" class="tr-status-icon sched-action-btn ${status==='Cancelled'?'active cancelled':''}" title="Cancelled" onclick="setTrackStatus(${di},${si},${idx},'${kind}','Cancelled',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
-</div>`;
+const ICO={
+Completed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="tr-check-path" points="4 12 9 17 20 6"/></svg>',
+Cancelled:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>',
+Postponed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>'
+};
+const btn=(st,cls)=>{
+const on=status===st;
+const next=(on&&st!=='Postponed')?'Scheduled':st;
+return `<button type="button" class="sched-sbtn ${cls}${on?' on':''}" title="${st}" aria-label="${st}" aria-pressed="${on?'true':'false'}" data-no-lock="1" ${on&&st==='Postponed'?'':`onclick="setTrackStatus(${di},${si},${idx},'${kind}','${next}',this)"`}>${ICO[st]}</button>`;
+};
+return `<div class="sched-actions">${btn('Completed','ok')}${btn('Cancelled','no')}${btn('Postponed','re')}</div>`;
 }
 function scheduleGridHtml(days,trackerMode){
 const cards=[];
