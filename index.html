@@ -134,7 +134,7 @@ main:has(#projectDetail.active){padding-top:0}
 .btn-ghost:hover,.delete-btn:hover{background:#e2e2e2}
 .btn-ghost:disabled{opacity:.5;cursor:default}
 
-.box{border:1px solid #e5e5e5;border-radius:8px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.box{border:1px solid #e5e5e5;border-radius:8px;padding:18px 20px;margin-bottom:12px;background:#fff}
 .box-label{font-size:11px;margin-bottom:2px}
 .box-title{font-size:15px;font-weight:600;margin-bottom:14px}
 .lib-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;font-size:13px}
@@ -496,7 +496,7 @@ tr.inactive td{color:#999}
 .cat-subs{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:7px}
 .cat-sub-add{border:1px dashed #ddd;border-radius:14px;padding:5px 10px;font-size:13px;width:130px;background:#fff}
 /* ---- Project detail ---- */
-#pdContent{padding-top:14px}
+#pdContent{padding-top:0}
 .proj-head-row{display:flex;align-items:center;margin-bottom:0;gap:20px;flex-wrap:wrap;position:sticky;top:var(--topbar-h,62.5px);z-index:18;background:var(--page-bg);padding:12px 0;border-bottom:1px solid #f0f0f0}
 .pd-heading{display:flex;align-items:baseline;gap:10px;min-width:0;flex-shrink:0;position:relative;margin-right:auto}
 .pd-heading i{font-style:normal;color:#ccc;font-size:15px}
@@ -569,7 +569,7 @@ tr.inactive td{color:#999}
 @keyframes pd-tick-pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 /* ---- Header v2: one grey pill, segments split by thin dividers ---- */
 @media(min-width:769px){
-.proj-head-row{background:#f3f3f3;border-radius:14px;border-bottom:none;padding:0 6px;min-height:48px;gap:0;flex-wrap:nowrap;margin:12px 0 4px;box-shadow:0 0 0 12px var(--page-bg)}
+.proj-head-row{background:#f3f3f3;border-radius:14px;border-bottom:none;padding:0 6px;min-height:48px;gap:0;flex-wrap:nowrap;margin:12px 0 8px;box-shadow:0 0 0 8px var(--page-bg)}
 .pd-heading{align-items:center;gap:12px;padding:0 22px 0 18px;margin-right:auto}
 .pd-stage-title,.pd-proj{font-size:15px;font-weight:500}
 .pd-head-add{gap:0;justify-content:flex-start;align-self:stretch}
@@ -634,7 +634,7 @@ select:disabled.f-input{background-color:#fafafa;color:#444;border-color:#eee}
 .thumb-box:hover{border-color:#bbb}
 .thumb-preview{width:100%;height:100%;object-fit:cover}
 /* ---- Shot Planner: simplified row list (Day band / Scene band / Shot row) ---- */
-.sp-day-band{background:var(--accent-bg);color:var(--accent-text);font-weight:800;font-size:13px;text-align:center;padding:7px 14px;border-radius:8px;margin:14px 0 8px}
+.sp-day-band{background:var(--accent-bg);color:var(--accent-text);font-weight:800;font-size:13px;text-align:center;padding:7px 14px;border-radius:8px;margin:10px 0 6px}
 .sp-day-band:first-child{margin-top:0}
 
 .sp-scene-row{display:flex;align-items:center;gap:8px;background:#fbf6e3;border-radius:8px;padding:7px 16px;margin-bottom:4px;cursor:pointer;transition:background .15s,opacity .15s}
@@ -1108,7 +1108,7 @@ main{padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
 .sp-add-bar{padding:10px 12px}
 .sp-scene-row-text{font-size:12px;line-height:1.5}
 .sp-scene-row-text .sep{margin:0 5px}
-.sp-day-band{margin:16px 0 8px}
+.sp-day-band{margin:12px 0 6px}
 .brief-top-grid{grid-template-columns:1fr}
 .sched-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sched-card{min-height:150px;padding:12px}
@@ -1178,14 +1178,14 @@ main{padding-left:14px;padding-right:14px}
 .dl-chip span{background:#f0f0f0;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;color:#444}
 .dl-chip.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
 .dl-chip.on span{background:rgba(255,255,255,.2);color:#fff}
-.dl-table{border:none;border-radius:0;overflow:visible;background:none}
-.dl-tr{display:grid;grid-template-columns:104px 168px minmax(160px,360px) minmax(110px,180px) 134px 62px;gap:12px 28px;justify-content:start;align-items:center;padding:16px;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}
+.dl-table{border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;background:#fff}
+.dl-tr{display:grid;grid-template-columns:104px minmax(220px,300px) minmax(110px,190px) minmax(110px,170px) 134px 62px;gap:12px 28px;justify-content:start;align-items:center;padding:12px 16px;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}
 .dl-tr:first-child{border-top:none}
 .dl-tr:not(.dl-th):hover{background:#fafafa}
 .dl-tr.open{background:#fafafa}
 .dl-th{cursor:default;font-size:13px;font-weight:700;color:#555;background:none;padding-top:9px;padding-bottom:9px}
 .dl-tr>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dl-tr .dl-lbl{display:block;font-style:normal;font-size:11px;font-weight:500;color:#9a9a9a;line-height:1.2;margin-bottom:2px}
+.dl-tr .dl-lbl{display:none}
 .dl-tr .c-fb,.dl-tr .c-ver{overflow:visible}
 .dl-vpill{display:inline-flex;align-items:center;height:22px;box-sizing:border-box;background:#1a1a1a;color:#fff;border-radius:7px;padding:0 9px;font-size:12px;font-weight:700;line-height:22px}
 .dl-vpill.draft{background:#e9e9e9;color:#777}
@@ -1409,7 +1409,7 @@ select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-
 /* ---- feedback 30 Nov: rows between header and content ---- */
 .m-only{display:none}
 .sp-stat-band{background:#f3f3f3;color:#1a1a1a;display:flex;justify-content:center;gap:26px;font-weight:600}
-.sp-stat-band+.sp-day-band{margin-top:8px}
+.sp-stat-band+.sp-day-band{margin-top:6px}
 @media(min-width:769px){
 .od-head .od-stats{margin-left:28px}
 .od-head .od-tabs{margin-left:auto}
@@ -1421,17 +1421,17 @@ select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-
 }
 
 /* ---- Budget filter bar: sits on the table's own column grid ---- */
-.rm-bar{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.1fr) 176px 112px 118px;column-gap:12px;align-items:center;background:#f3f3f3;border-radius:14px;min-height:52px;padding:0 6px;margin:4px 0 10px}
+.rm-bar{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.1fr) 176px 112px 118px;column-gap:12px;align-items:center;background:#f3f3f3;border-radius:14px;min-height:48px;padding:0 6px;margin:0 0 8px}
 .rm-bar.ro{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.1fr) 112px}
 .rm-bar .hd-icon{width:28px;height:28px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:9px}
 .rm-bar .hd-icon svg{width:16px;height:16px}
 .rm-bar .hd-search{width:100%;min-width:0;height:36px;padding:0;flex:none}
 .rm-bar .hd-search input{text-align:left;padding:0;font-weight:500}
 .rm-bar select.hd-sel,.rm-bar select.hd-sel[aria-label="Category"]{width:100%;min-width:0;height:36px;padding:0 26px 0 0;background-position:right 2px center}
-.rm-bar-cell{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.25;white-space:nowrap;overflow:hidden}
+.rm-bar-cell{display:flex;flex-direction:row;align-items:baseline;gap:6px;min-width:0;line-height:1.25;white-space:nowrap;overflow:hidden}
 .rm-bar-cell em{font-style:normal;font-size:11px;font-weight:500;color:#8a8a8a}
 .rm-bar-cell b{font-size:14px;font-weight:600;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis}
-.rm-bar-amt{align-items:flex-end;text-align:right}
+.rm-bar-amt{text-align:left}
 @media (max-width:768px){
 .rm-bar,.rm-bar.ro{display:flex;position:relative;background:none;padding:0;min-height:0;gap:6px;margin:0 0 8px}
 .rm-bar .hd-search{order:1;flex:0 0 36px;width:36px}
@@ -1442,6 +1442,24 @@ select.hd-sel:has(option[value=""]:not(:checked)){background-color:var(--accent-
 .rm-bar-amt{order:5;margin-left:auto;flex:0 0 auto;width:auto;flex-direction:row;align-items:center}
 .rm-bar .hd-search:focus-within{top:0;bottom:0}
 .rm-bar.ro .rm-bar-qty{display:none}
+}
+
+/* ---- feedback 2 Dec ---- */
+.ov3-cstat{width:340px;flex-direction:row;align-items:center;gap:18px}
+.ov3-cstat svg{flex:1 1 0;min-width:0;width:auto;height:40px}
+.ov3-cstat-n{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;min-width:92px;line-height:1.25}
+.ov3-cstat-n div{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.ov3-cstat-n b{font-size:15px;font-weight:600;color:#1a1a1a}
+.ov3-cstat-n span{font-size:11px;color:#8a8a8a}
+.ov3-cstat-n i{font-style:normal;font-size:9px;color:#aaa;text-transform:uppercase;letter-spacing:.04em}
+.trk-seg .trk-sep{margin:0 10px;color:#9a9a9a}
+@media(min-width:769px){
+#pdHeadAdd[data-tab="delivery"]{justify-content:flex-end}
+#pdHeadAdd[data-tab="shootTracking"]{justify-content:center}
+.rm-bar{position:sticky;top:calc(var(--topbar-h,62.5px) + var(--proj-head-h,48px) + 8px);z-index:17;box-shadow:0 0 0 8px var(--page-bg)}
+}
+@media (max-width:768px){
+#pdContent{padding-top:6px}
 }
 </style>
 </head>
@@ -2834,7 +2852,7 @@ document.getElementById('ovCompletedList').innerHTML = completedSorted.length ? 
 const thumbStyle=p.thumbnail?`background-image:url('${p.thumbnail}')`:'';
 const clickable=p._liveId?` onclick="openProject('${p._liveId}')"`:'';
 const meta=[p.client,p.date&&p.date!=='—'?'Delivered '+p.date:''].filter(Boolean).join(' · ');
-return `<div class="ov3-crow"${clickable}><div class="ov3-thumb" style="${thumbStyle}"></div><div class="ov3-cinfo"><div class="ov3-ptitle">${esc(p.title)}</div><div class="ov3-csub">${esc(p.format||'')}</div>${meta?`<div class="ov3-csub">${esc(meta)}</div>`:''}</div><div class="ov3-cstat">${statsChartHtml(p.stats,false,p.title)}</div></div>`;
+return `<div class="ov3-crow"${clickable}><div class="ov3-thumb" style="${thumbStyle}"></div><div class="ov3-cinfo"><div class="ov3-ptitle">${esc(p.title)}</div><div class="ov3-csub">${esc(p.format||'')}</div>${meta?`<div class="ov3-csub">${esc(meta)}</div>`:''}</div><div class="ov3-cstat">${rowStatHtml(p.stats,p.title)}</div></div>`;
 }).join('') : '';
 }
 
@@ -2876,6 +2894,17 @@ const total=Math.round(3000+rnd()*160000), ratio=0.004+rnd()*0.01, n=12, views=[
 let v=0,c=0;
 for(let i=0;i<n;i++){ const g=Math.pow((i+1)/n,0.55)*(0.9+rnd()*0.2); v=Math.max(v,Math.round(total*Math.min(1,g))); c=Math.max(c,Math.round(v*ratio*(0.9+rnd()*0.2))); views.push({d:'S'+i,v}); comments.push({d:'S'+i,v:c}); }
 return {views,comments,sample:true};
+}
+function rowStatHtml(st,seed){
+if(!((st&&st.views&&st.views.length)||(st&&st.comments&&st.comments.length))&&seed) st=sampleStats(seed);
+const vs=(st&&st.views)||[], cs=(st&&st.comments)||[];
+if(!vs.length&&!cs.length) return `<div class="stat-empty">No views data yet</div>`;
+const W=300,H=40,P=3, n=vs.length, mx=Math.max(1,...vs.map(x=>x.v));
+const pts=vs.map((x,i)=>[P+(n===1?(W-2*P)/2:i*(W-2*P)/(n-1)), H-P-(x.v/mx)*(H-2*P)]);
+const ln=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const svg=n?`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${P},${H} ${ln} ${pts[n-1][0].toFixed(1)},${H}" fill="rgba(26,26,26,.06)"/><polyline points="${ln}" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`:'';
+const lastV=n?vs[n-1].v:0, lastC=cs.length?cs[cs.length-1].v:0;
+return `<div class="ov3-cstat-n"><div><b>${fmtK(lastV)}</b><span>views</span></div><div><b>${fmtK(lastC)}</b><span>comments</span></div>${st.sample?'<i>sample</i>':''}</div>${svg}`;
 }
 function statsChartHtml(st,big,seed){
 if(!((st&&st.views&&st.views.length)||(st&&st.comments&&st.comments.length))&&seed) st=sampleStats(seed);
@@ -3460,6 +3489,7 @@ const hAdd=document.getElementById('pdHeadAdd'), hView=document.getElementById('
 const hNew=document.getElementById('pdHeadNew');
 if(hNew) hNew.innerHTML=(currentTab==='brief'&&isAdmin())?`<button class="btn-ghost ov-new-btn" title="New project" aria-label="New project" data-no-lock="1" onclick="openNewProjectModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg><span class="hd-lbl">New Project</span></button>`:'';
 if(hAdd&&hView){
+hAdd.setAttribute('data-tab',currentTab);
 if(currentTab==='budgeting'){
 hAdd.innerHTML=''; hView.innerHTML='';
 } else if(currentTab==='delivery'){
@@ -4699,7 +4729,7 @@ function inrShort(n){ n=Number(n||0); const f=(v,u)=>(Math.round(v*100)/100).toS
 function setRpCat(t){ rpCat=t?RES_LABEL[t]:''; rpSub=''; renderProjectDetail(); }
 function setRpSub(v){ rpSub=v; renderProjectDetail(); }
 function rpCellHtml(label,val){ return `<em class="hd-lbl">${label}</em><b class="hd-lbl">${val}</b>`; }
-function rpTotalHtml(t){ return rpCellHtml('Total amount','₹'+fmt(t))+`<span class="hd-ico" title="Total amount ₹${fmt(t)}">₹${inrShort(t)}</span>`; }
+function rpTotalHtml(t){ return rpCellHtml('Total','₹'+fmt(t))+`<span class="hd-ico" title="Total amount ₹${fmt(t)}">₹${inrShort(t)}</span>`; }
 function rpToolbarHtml(p){
 const ro=!isAdmin(), m=rpSums(p);
 const catT=(RES_TYPES.find(x=>RES_LABEL[x]===rpCat))||'';
@@ -4739,7 +4769,7 @@ let total=0,done=0;
 days.forEach(d=>{ const c=dayShotCounts(d); total+=c.total; done+=c.done; });
 const left=total-done;
 const has=days.some(d=>(d.scenes||[]).length>0);
-return (has?`<div class="hd-seg" title="${done} of ${total} shots done"><span class="hd-lbl"><b>${done}</b>&nbsp;of ${total} shots done</span><span class="hd-ico hd-prog"><b>${done}</b>/${total}</span></div><div class="hd-seg hd-lbl">${left?left+' left':'All done'}</div>`:'');
+return (has?`<div class="hd-seg trk-seg" title="${done} of ${total} shots done${left?', '+left+' left':''}"><span class="hd-lbl"><b>${done}</b>&nbsp;of ${total} shots done<span class="trk-sep">·</span>${left?left+' left':'All done'}</span><span class="hd-ico hd-prog"><b>${done}</b>/${total}</span></div>`:'');
 }
 function planHeadHtml(p){
 const days=p.days||[]; let scenes=0; days.forEach(d=>scenes+=(d.scenes||[]).length);
