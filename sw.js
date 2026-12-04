@@ -5,9 +5,11 @@
 // static icon/manifest assets, and hands-off for everything else
 // (Supabase, fonts, analytics, etc. go straight to the network).
 
-const CACHE_NAME = 'flow-shell-v46';
+const CACHE_NAME = 'flow-shell-v47';
 const STATIC_ASSETS = [
   '/manifest.json',
+  '/assets/fonts/geomanist-regular.woff2',
+  '/assets/fonts/geomanist-regular-italic.woff2',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-192-maskable.png',
