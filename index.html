@@ -1843,6 +1843,25 @@ textarea.f-input,textarea.od-in{border-radius:var(--r-card)!important;font-size:
  .adm-pill .od-tab{border-radius:var(--r-ctl)!important;height:36px!important;padding:0!important}
  .adm-pill .od-tab.on{background:var(--ink)!important;color:#fff!important}
 }
+/* ---- stage header: one wide container (desktop) ---- */
+@media(min-width:769px){
+ .proj-head-row{background:#fff!important;border:1px solid var(--neutral-border)!important;border-radius:var(--r-ctl)!important;padding:4px!important;min-height:46px;gap:6px!important;align-items:center}
+ .proj-head-row .pd-heading{border:none!important;background:none!important;min-height:36px!important;padding:0 10px 0 14px!important;margin:0!important}
+ .proj-head-row .pd-head-add:not(:empty){border:none!important;background:none!important;padding:0!important;min-height:0!important}
+ .proj-head-row .pd-head-add{flex:1 1 auto!important}
+ .proj-head-row .proj-head-actions{margin-left:auto;align-self:center}
+ .proj-head-row .pd-head-add .hd-search{background:none!important;border-radius:var(--r-ctl);padding:0!important;max-width:280px}
+}
+/* ---- every search field carries a search icon ---- */
+@media(min-width:769px){
+ .hd-search{position:relative}
+ .hd-search::before{display:block!important;content:'';position:absolute;left:12px;top:50%;width:15px;height:15px;margin-top:-7.5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23716f68' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+ .hd-search input{text-align:left!important;padding:0 12px 0 34px!important;font-weight:400!important}
+ .hd-search input::placeholder{color:var(--neutral-text)!important}
+}
+.proj-switcher-search{position:relative}
+.proj-switcher-search::before{content:'';position:absolute;left:12px;top:50%;width:15px;height:15px;margin-top:-7.5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23716f68' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.proj-switcher-search input{padding-left:34px!important}
 </style>
 </head>
 <body>
