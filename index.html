@@ -1629,6 +1629,80 @@ main{padding:30px 44px 56px}
   .page-heading{font-size:17px}
   .ov-section{margin-bottom:24px}
 }
+
+/* Project header: separate the project identity, stage tools and stage actions. */
+@media(min-width:769px){
+  .proj-head-row{
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    padding:2px 0;
+    gap:8px;
+    min-height:0;
+  }
+  .pd-heading{
+    flex:0 1 auto;
+    min-height:44px;
+    margin:0;
+    padding:0 16px;
+    gap:10px;
+    border:1px solid var(--neutral-border);
+    border-radius:999px;
+    background:#fff;
+  }
+  .pd-stage-title,.pd-proj{font-size:14px;font-weight:600}
+  .pd-heading i{color:#c7c3b9}
+  .pd-head-add:not(:empty){
+    min-height:44px;
+    padding:3px 5px;
+    border:1px solid var(--neutral-border);
+    border-radius:999px;
+    background:#fff;
+    gap:4px;
+  }
+  .pd-head-add .hd-seg{height:36px;border-radius:999px;padding:0 12px}
+  .pd-head-add .hd-search{background:var(--neutral-bg);border-radius:999px;padding:0 12px}
+  .pd-head-add select.hd-sel{height:36px;border-radius:999px;background-color:var(--neutral-bg);padding-left:14px}
+  .pd-head-add .hd-icon,.pd-head-add .hd-btn{height:36px;min-width:36px;border-radius:999px;background:var(--neutral-bg)}
+  .pd-head-add .hd-btn.strong{background:#292821;color:#fff}
+  .proj-head-actions{gap:6px;align-self:center}
+  .pd-head-new .btn-ghost{
+    height:38px;
+    padding:0 16px;
+    border:1px solid #e9d99f;
+    border-radius:999px;
+    background:var(--accent-bg);
+    color:var(--accent-text);
+    font-weight:600;
+  }
+  .pd-head-new .btn-ghost:hover{background:#f4e4b7}
+  .pd-stage-actions .pd-icon-btn{
+    height:38px;
+    min-width:38px;
+    border:1px solid var(--neutral-border);
+    border-radius:999px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .pd-stage-actions .pd-icon-btn.has-lbl{padding:0 16px}
+  .pd-stage-actions .pd-icon-btn.save-btn{background:#292821;border-color:#292821;color:#fff}
+  .pd-stage-actions .pd-icon-btn.next-btn{background:var(--accent-bg);border-color:#e9d99f;color:var(--accent-text);font-weight:700}
+  .pd-stage-actions .pd-icon-btn.tick{background:#e8f3e9;border-color:#d4e6d6;color:#397449}
+  .pd-stage-actions .pd-icon-btn.busy{background:#fbf2d7;border-color:#eee0b3;color:#80621b}
+  .pd-stage-actions .pd-icon-btn.err{background:#faeaea;border-color:#f0d0d0;color:#9d3434}
+  .pd-stage-actions .pd-icon-btn:hover:not(:disabled){filter:brightness(.97)}
+}
+@media(max-width:768px){
+  .proj-head-row{background:transparent;border:0;box-shadow:none;padding:4px 0;gap:5px}
+  .pd-heading{background:#fff;border:1px solid var(--neutral-border);border-radius:999px;padding:4px 10px;min-height:40px}
+  .pd-head-add:not(:empty){padding:2px;border:1px solid var(--neutral-border);border-radius:999px;background:#fff}
+  .hd-icon,.hd-btn,.pd-head-new .btn-ghost,.hd-search,select.hd-sel{border-radius:999px}
+  .pd-head-add .hd-icon{background:var(--neutral-bg)}
+  .pd-head-add .hd-btn.strong{background:#292821;color:#fff}
+  .pd-icon-btn.has-lbl{border-radius:999px}
+  .pd-icon-btn.next-btn{background:var(--accent-bg);color:var(--accent-text)}
+}
 </style>
 </head>
 <body>
