@@ -1862,6 +1862,24 @@ textarea.f-input,textarea.od-in{border-radius:var(--r-card)!important;font-size:
 .proj-switcher-search{position:relative}
 .proj-switcher-search::before{content:'';position:absolute;left:12px;top:50%;width:15px;height:15px;margin-top:-7.5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23716f68' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .proj-switcher-search input{padding-left:34px!important}
+
+/* ---- fb-55: Shot Planner header (search centred, Add right) + settings header/tabs/toolbar ---- */
+@media(min-width:769px){
+ .proj-head-row:has(#pdHeadAdd[data-tab="shotPlanning"]) #pdHeadAdd{display:contents}
+ .proj-head-row:has(#pdHeadAdd[data-tab="shotPlanning"]) .proj-head-actions{margin-left:0}
+ #pdHeadAdd[data-tab="shotPlanning"] .hd-search{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:280px;margin:0;max-width:none}
+ #pdHeadAdd[data-tab="shotPlanning"] .hd-btn{margin-left:auto;flex:none}
+ .od-head{flex-wrap:nowrap;gap:16px}
+ .od-head .od-stats{margin:0 auto}
+ .od-head .od-tabs{margin-left:0;flex:none;height:var(--ctl-h);box-sizing:border-box;align-items:center}
+ .od-head .od-tab{height:30px!important}
+ .od-tools.od-merged{height:46px;min-height:46px;box-sizing:border-box;align-items:center;background:#fff;border-radius:var(--r-ctl);box-shadow:inset 0 0 0 1px var(--neutral-border);margin-bottom:6px}
+ .od-merged .od-search,.od-merged .od-filter,.od-merged .od-rategrp .od-btn-ghost{height:36px!important;background-color:transparent;border-radius:var(--r-ctl)!important}
+ .od-merged .od-search{padding-left:14px}
+ .od-merged .od-rategrp{align-items:center}
+ .ou-top{height:46px;min-height:46px;box-sizing:border-box;background:#fff;border-radius:var(--r-ctl);box-shadow:inset 0 0 0 1px var(--neutral-border);padding:0 6px}
+ .ou-top .od-search{background:none;height:36px!important}
+}
 </style>
 </head>
 <body>
