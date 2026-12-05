@@ -1880,6 +1880,20 @@ textarea.f-input,textarea.od-in{border-radius:var(--r-card)!important;font-size:
  .ou-top{height:46px;min-height:46px;box-sizing:border-box;background:#fff;border-radius:var(--r-ctl);box-shadow:inset 0 0 0 1px var(--neutral-border);padding:0 6px}
  .ou-top .od-search{background:none;height:36px!important}
 }
+
+/* ---- fb-56: org header is one 46px row like the header above ---- */
+@media(min-width:769px){
+ .od-card.od-head{height:46px;min-height:46px;box-sizing:border-box;padding:0 10px 0 14px;border-radius:var(--r-ctl);align-items:center}
+ .od-head .od-id{gap:10px}
+ .od-head .od-id .av,.od-head .od-id [class*="avatar"],.od-head .od-id>:first-child{width:32px;height:32px;min-width:32px;font-size:12px}
+ .od-head .od-name{font-size:13px;line-height:1.2}
+ .od-head .od-loc{font-size:11px;line-height:1.2}
+ .od-head .od-stats{gap:20px}
+ .od-head .od-stats div{display:flex;align-items:baseline;gap:5px}
+ .od-head .od-stats b{display:inline;font-size:13px}
+ .od-head .od-stats span{font-size:12px}
+ .od-head .od-tabs{height:36px}
+}
 </style>
 </head>
 <body>
@@ -5156,7 +5170,7 @@ const sortVal=SORT.rm.key?SORT.rm.key+':'+SORT.rm.dir:'';
 const sortDefs=[['','Default order'],['name:1','Name A → Z'],['name:-1','Name Z → A'],['cat:1','Category'],['sub:1','Subcategory']].concat(ro?[['qty:-1','Qty high → low']]:[['rate:1','Rate low → high'],['rate:-1','Rate high → low'],['qty:-1','Qty high → low'],['amt:-1','Amount high → low']]);
 const sortSel=`<select class="hd-seg hd-sel rm-sortsel${sortVal?' on':''}" data-no-lock="1" title="Sort" aria-label="Sort" onchange="setRpSort(this.value)">${sortDefs.map(o=>`<option value="${o[0]}" ${o[0]===sortVal?'selected':''}>${o[1]}</option>`).join('')}</select>`;
 return `<div class="rm-bar${ro?' ro':''}">${ro?'':`<span class="rm-bar-chk"><input type="checkbox" class="rp-checkbox" id="rpAll" aria-label="Select all" onchange="setAllResourcesChecked(this.checked)"></span>`}
-<div class="rm-bar-name">${sortSel}${toggle}
+<div class="rm-bar-name">${toggle}
 <label class="hd-seg hd-search"><input type="text" placeholder="Search" value="${esc(rpSearch)}" data-no-lock="1" oninput="setRpSearch(this.value)"></label></div>
 <select class="hd-seg hd-sel" data-no-lock="1" aria-label="Category" onchange="setRpCat(this.value)">${catOpts}</select>
 <select class="hd-seg hd-sel" data-no-lock="1" aria-label="Subcategory" onchange="setRpSub(this.value)">${subOpts}</select>
