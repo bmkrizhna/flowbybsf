@@ -1703,6 +1703,91 @@ main{padding:30px 44px 56px}
   .pd-icon-btn.has-lbl{border-radius:999px}
   .pd-icon-btn.next-btn{background:var(--accent-bg);color:var(--accent-text)}
 }
+
+/* Theme matched pill controls: primary, secondary, filters and destructive actions. */
+.btn-primary,.open-btn,.od-btn-dark,.acct-pin-row button,.sched-wrap-btn,
+#fbBar button.fb-primary{
+  border-radius:999px;
+  background:#292821;
+  color:#fff;
+  box-shadow:none;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.btn-primary:hover,.open-btn:hover,.od-btn-dark:hover,.acct-pin-row button:hover,.sched-wrap-btn:hover{
+  background:#45433b;
+}
+.btn-ghost,.delete-btn,.icon-btn-text,.time-row-btn,.shot-res-add-btn,.sched-sbtn,
+.dl-chip,.od-btn-ghost,.acct-foot .btn-ghost,.ov-project-action,.pd-head-new .btn-ghost{
+  border-radius:999px;
+}
+.btn-ghost,.icon-btn-text,.time-row-btn,.shot-res-add-btn,.sched-sbtn,.dl-chip,.od-btn-ghost{
+  background:var(--neutral-bg);
+  color:var(--ink);
+  border-color:var(--neutral-border);
+}
+.btn-ghost:hover,.icon-btn-text:hover,.time-row-btn:hover,.shot-res-add-btn:hover,
+.sched-sbtn:hover,.dl-chip:hover,.od-btn-ghost:hover{
+  background:#e9e6de;
+}
+.btn-primary,.open-btn,.od-btn-dark,.acct-pin-row button,.sched-wrap-btn,
+.btn-ghost,.delete-btn,.icon-btn-text,.time-row-btn,.shot-res-add-btn,.dl-chip,
+.od-btn-ghost,.acct-foot button,.pd-head-new .btn-ghost,.ov-project-action{
+  min-height:36px;
+}
+.icon-btn-text.primary,.shot-res-add-btn,.pd-icon-btn.next-btn{
+  background:var(--accent-bg);
+  color:var(--accent-text);
+}
+.icon-btn-text.primary:hover,.shot-res-add-btn:hover,.pd-icon-btn.next-btn:hover{
+  background:#f4e4b7;
+}
+.delete-btn,.dl-chip.danger{
+  background:#faeaea;
+  color:#9d3434;
+  border:1px solid #f0d0d0;
+}
+.brief-delete-btn{border-radius:12px}
+.vt-btn,.hd-toggle button,.dl-chip,.ou-pages button{transition:background .16s ease,color .16s ease,border-color .16s ease}
+.view-toggle{border-radius:999px;background:var(--neutral-bg);padding:3px}
+.vt-btn{border-radius:999px}
+.vt-btn.active{background:#292821;color:#fff}
+.hd-toggle{border-radius:999px;background:var(--neutral-bg);padding:3px}
+.hd-toggle button{border-radius:999px}
+.hd-toggle button.on{background:#fff;box-shadow:0 1px 3px rgba(36,35,31,.12)}
+.dl-chip{background:#fff}
+.dl-chip.on{background:#292821;border-color:#292821;color:#fff}
+#fbBar button{border-radius:999px}
+#fbBar button.fb-primary{background:var(--accent);color:var(--accent-text)}
+.ov-project-action{padding:0 12px;border-radius:999px}
+.ov-project-action:hover{background:var(--neutral-bg)!important;text-decoration:none!important}
+button:focus-visible,a.btn-primary:focus-visible,a.btn-ghost:focus-visible{
+  outline:2px solid #b78c1e;
+  outline-offset:2px;
+}
+
+/* ---- Layout + button structure after the Justinmind kit, on Flow's pill / warm look ---- */
+@media(min-width:769px){
+/* one button size, clear hierarchy: primary = filled ink, secondary = outline, quiet = neutral fill */
+.btn-primary,.open-btn,.od-btn-dark,.btn-ghost,.od-btn-ghost,.delete-btn,.acct-foot button{height:40px;min-height:40px;padding:0 22px;font-size:13px;font-weight:500;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+.btn-ghost,.od-btn-ghost{background:#fff;border:1px solid #d9d6cc;color:var(--ink)}
+.btn-ghost:hover,.od-btn-ghost:hover{background:var(--neutral-bg);border-color:#cfcbc0}
+.btn-primary:disabled,.od-btn-dark:disabled,.btn-ghost:disabled,.od-btn-ghost:disabled{background:#d6d3cb;border-color:#d6d3cb;color:#fff;opacity:1;cursor:default}
+.pd-head-new .btn-ghost{border:none;letter-spacing:0}
+/* segmented bars: neutral track, equal segments, ink active segment */
+.od-tabs,.view-toggle,.hd-toggle{background:var(--neutral-bg);border-radius:999px;padding:3px;gap:0}
+.od-tab,.vt-btn,.hd-toggle button{min-width:96px;height:34px;padding:0 18px;border-radius:999px;justify-content:center;text-align:center;font-weight:500;color:var(--neutral-text)}
+.od-tab.on,.vt-btn.active,.hd-toggle button.on{background:#292821;color:#fff;box-shadow:none}
+.od-tab:not(.on):hover,.vt-btn:not(.active):hover,.hd-toggle button:not(.on):hover{color:var(--ink)}
+/* section titles sit on a hairline rule */
+.box-title,.od-card>.od-h2,.box>.ov-heading,.ov-card-head,.ac-card>.ac-h{padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--neutral-border)}
+.ov-card-head .ov-heading{border:none;padding:0;margin:0}
+/* tables: header band, roomy hairline rows */
+.od-tbl thead th{background:var(--neutral-bg);color:var(--ink);font-weight:500;padding:12px 14px;border-bottom:none}
+.od-tbl thead th:first-child{border-radius:10px 0 0 10px}
+.od-tbl thead th:last-child{border-radius:0 10px 10px 0}
+.od-tbl td{padding:10px 14px;height:48px;border-top:1px solid var(--neutral-border)}
+.od-tbl tbody tr:first-child td{border-top:none}
+}
 </style>
 </head>
 <body>
@@ -3990,66 +4075,6 @@ const meta=[p.client,p.format,p.place].filter(Boolean).map(esc).join(' · ');
 w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(p.title)} — Project PDF</title><style>
 @font-face{font-family:'Geomanist';src:url('/assets/fonts/geomanist-regular.woff2') format('woff2');font-weight:400;font-style:normal} @font-face{font-family:'Geomanist';src:url('/assets/fonts/geomanist-regular-italic.woff2') format('woff2');font-weight:400;font-style:italic} *{box-sizing:border-box}body{font:14px/1.5 'Geomanist',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1a1a1a;margin:0 auto;padding:36px;max-width:960px}header{border-bottom:3px solid #fec92d;padding-bottom:18px;margin-bottom:24px}h1{font-size:28px;margin:0 0 5px}h2{font-size:18px;margin:24px 0 12px;border-bottom:1px solid #ddd;padding-bottom:7px}.meta,.muted,.empty{color:#777}.summary{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}.summary span{background:#f4f4f4;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600}.brief-field,.scene{border:1px solid #e5e5e5;border-radius:8px;padding:12px 15px;margin:9px 0;break-inside:avoid}.brief-field h3,.scene h3{font-size:13px;margin:0 0 5px}.brief-field p,.scene p{margin:0;white-space:pre-wrap}.day{break-inside:avoid}.day h2 span{font-size:12px;color:#777;font-weight:500;margin-left:8px}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}th{text-align:left;color:#666;background:#f6f6f6}th,td{padding:7px 8px;border-bottom:1px solid #e8e8e8;vertical-align:top}.total{text-align:right;font-weight:700;margin-top:10px}footer{border-top:1px solid #ddd;margin-top:32px;padding-top:10px;font-size:11px;color:#888}@media print{body{padding:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
-/* Theme matched pill controls: primary, secondary, filters and destructive actions. */
-.btn-primary,.open-btn,.od-btn-dark,.acct-pin-row button,.sched-wrap-btn,
-#fbBar button.fb-primary{
-  border-radius:999px;
-  background:#292821;
-  color:#fff;
-  box-shadow:none;
-  transition:background .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
-}
-.btn-primary:hover,.open-btn:hover,.od-btn-dark:hover,.acct-pin-row button:hover,.sched-wrap-btn:hover{
-  background:#45433b;
-}
-.btn-ghost,.delete-btn,.icon-btn-text,.time-row-btn,.shot-res-add-btn,.sched-sbtn,
-.dl-chip,.od-btn-ghost,.acct-foot .btn-ghost,.ov-project-action,.pd-head-new .btn-ghost{
-  border-radius:999px;
-}
-.btn-ghost,.icon-btn-text,.time-row-btn,.shot-res-add-btn,.sched-sbtn,.dl-chip,.od-btn-ghost{
-  background:var(--neutral-bg);
-  color:var(--ink);
-  border-color:var(--neutral-border);
-}
-.btn-ghost:hover,.icon-btn-text:hover,.time-row-btn:hover,.shot-res-add-btn:hover,
-.sched-sbtn:hover,.dl-chip:hover,.od-btn-ghost:hover{
-  background:#e9e6de;
-}
-.btn-primary,.open-btn,.od-btn-dark,.acct-pin-row button,.sched-wrap-btn,
-.btn-ghost,.delete-btn,.icon-btn-text,.time-row-btn,.shot-res-add-btn,.dl-chip,
-.od-btn-ghost,.acct-foot button,.pd-head-new .btn-ghost,.ov-project-action{
-  min-height:36px;
-}
-.icon-btn-text.primary,.shot-res-add-btn,.pd-icon-btn.next-btn{
-  background:var(--accent-bg);
-  color:var(--accent-text);
-}
-.icon-btn-text.primary:hover,.shot-res-add-btn:hover,.pd-icon-btn.next-btn:hover{
-  background:#f4e4b7;
-}
-.delete-btn,.dl-chip.danger{
-  background:#faeaea;
-  color:#9d3434;
-  border:1px solid #f0d0d0;
-}
-.brief-delete-btn{border-radius:12px}
-.vt-btn,.hd-toggle button,.dl-chip,.ou-pages button{transition:background .16s ease,color .16s ease,border-color .16s ease}
-.view-toggle{border-radius:999px;background:var(--neutral-bg);padding:3px}
-.vt-btn{border-radius:999px}
-.vt-btn.active{background:#292821;color:#fff}
-.hd-toggle{border-radius:999px;background:var(--neutral-bg);padding:3px}
-.hd-toggle button{border-radius:999px}
-.hd-toggle button.on{background:#fff;box-shadow:0 1px 3px rgba(36,35,31,.12)}
-.dl-chip{background:#fff}
-.dl-chip.on{background:#292821;border-color:#292821;color:#fff}
-#fbBar button{border-radius:999px}
-#fbBar button.fb-primary{background:var(--accent);color:var(--accent-text)}
-.ov-project-action{padding:0 12px;border-radius:999px}
-.ov-project-action:hover{background:var(--neutral-bg)!important;text-decoration:none!important}
-button:focus-visible,a.btn-primary:focus-visible,a.btn-ghost:focus-visible{
-  outline:2px solid #b78c1e;
-  outline-offset:2px;
-}
 </style></head><body><header><h1>${esc(p.title)}</h1><div class="meta">${meta||'Project details'}</div><div class="summary"><span>${esc(status)}</span><span>${progress}% ready</span>${p.startDate?`<span>Started ${esc(fmtDateShort(p.startDate))}</span>`:''}${p.delivery?`<span>Delivery ${esc(fmtDateShort(p.delivery))}</span>`:''}</div></header>
 <h2>Project brief</h2>${briefHtml}
 <h2>Shot plan</h2>${days||'<p class="empty">No shoot days planned.</p>'}
